@@ -162,9 +162,20 @@ RUNTIME = {
     ("MICROSOFT_365_LIST_PLACES", "placeType"): {**_PLACES_RUN, "text": "Same definition as Outlook; the Outlook run on 5 Dec 2026 showed Composio maps \"room\" to microsoft.graph.room before calling Graph. Not run separately for Microsoft 365."},
 }
 
+# Findings that a live call proved (live/zoom_role_runs.json).
+PROVEN = {
+    ("ZOOM_ADD_WHITEBOARD_COLLABORATOR", "collaborators[].role"): {
+        "date": "5 Dec 2026",
+        "sent": "role: 2 (the tool's own example)",
+        "got": "Invalid request data provided - Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`",
+        "control": "role: \"editor\" passed Composio's validation and reached Zoom.",
+        "log_id": "log_AffNCMqBQOmH",
+    },
+}
+
 # Hand-checked findings shown first, with the plain reason an agent fails.
 FEATURED = {
-    ("ZOOM_ADD_WHITEBOARD_COLLABORATOR", "collaborators[].role"): "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'.",
+    ("ZOOM_ADD_WHITEBOARD_COLLABORATOR", "collaborators[].role"): "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'. Proved live on 5 Dec: Composio rejects role 2 with 'Input should be owner, co_owner, editor...'.",
     ("PAYPAL_LIST_WEB_PROFILES", "page_size"): "The example is 25 but the maximum is 20.",
     ("ZENDESK_CREATE_TICKET_FIELD", "type"): "The example 'dropdown' is in neither the enum nor the description's own list (Zendesk calls it 'tagger').",
     ("CONFLUENCE_UPDATE_SPACE_PROPERTY", "propertyId"): "The description says the id is numeric and the pattern requires digits, but the example is a text key.",
@@ -245,6 +256,8 @@ def main(argv):
         if (tool, param) in RUNTIME:
             item["caveat"] = RUNTIME[(tool, param)]
             item["fix"] = "Composio already maps the short names, so make the schema say so: add room, workspace, room_list... to the enum (or drop the enum) so strict clients accept what the executor accepts"
+        if (tool, param) in PROVEN:
+            item["proof"] = PROVEN[(tool, param)]
         item["tier"] = tier_of(item)
         if (tool, param) in FEATURED:
             item["why"] = FEATURED[(tool, param)]

@@ -34,7 +34,7 @@
     $("#headline").textContent = fmt(tr.blocks.tools) + " Composio tools tell agents to send a value their own schema rejects";
     $("#lede2").textContent = "Another " + fmt(tr.misleads.tools) + " tools have badly written examples (Python text instead of JSON, wrong types) and " +
       fmt(tr.legacy.tools) + " are legacy tools that were never regenerated. They are listed below but not counted in the headline. " +
-      "The check compares each schema with itself. One finding was also run live on 5 Dec: Composio's executor accepted Outlook's \"room\" by mapping it to microsoft.graph.room, so Outlook is listed as misleading, not blocking.";
+      "The check compares each schema with itself. Two findings were also run live on 5 Dec: Composio rejected Zoom's own example role 2, and accepted Outlook's \"room\" by mapping it to microsoft.graph.room, so Outlook is listed as misleading, not blocking.";
     const firstList = $("#first");
     d.featured.forEach((f, i) => firstList.append(h("li", {},
       h("span", { class: "fn" }, String(i + 1)),
@@ -131,6 +131,9 @@
           isDesc && desc ? h("div", { class: "v bad", style: "font-family:var(--sans);font-size:13.5px" }, "“" + desc + "”") : values(it.examples, "bad"),
           isDesc ? h("p", { class: "note" }, "Values it names that the enum rejects: " + it.examples[0]) : null),
         h("div", {}, h("h4", {}, "What the schema accepts"), accepts(it))),
+      it.proof ? h("div", { class: "proof" }, h("b", {}, "Proved by a live call, " + it.proof.date),
+        h("p", {}, "Sent " + it.proof.sent + ". Composio answered: ", h("q", {}, it.proof.got)),
+        h("p", {}, it.proof.control + " Composio log " + it.proof.log_id + ".")) : null,
       it.caveat ? h("div", { class: "cav" }, h("b", {}, "Runtime caveat"),
         h("p", {}, "Description: ", h("q", {}, it.caveat.quote)), h("p", {}, it.caveat.text))
         : desc && !isDesc && it.rule === "example_not_in_enum" ? h("div", { class: "desc" }, "Description: ", h("q", {}, desc)) : null,

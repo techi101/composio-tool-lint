@@ -66,7 +66,7 @@
    "tool": "ZOOM_ADD_WHITEBOARD_COLLABORATOR",
    "name": "Add whiteboard collaborator",
    "param": "collaborators[].role",
-   "why": "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'.",
+   "why": "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'. Proved live on 5 Dec: Composio rejects role 2 with 'Input should be owner, co_owner, editor...'.",
    "live": true
   }
  ],
@@ -355,8 +355,15 @@
       "still_broken": true
      },
      "type_only": false,
+     "proof": {
+      "date": "5 Dec 2026",
+      "sent": "role: 2 (the tool's own example)",
+      "got": "Invalid request data provided - Input should be 'owner', 'co_owner', 'editor', 'commenter' or 'viewer' on parameter `collaborators.0.role`",
+      "control": "role: \"editor\" passed Composio's validation and reached Zoom.",
+      "log_id": "log_AffNCMqBQOmH"
+     },
      "tier": "blocks",
-     "why": "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'."
+     "why": "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'. Proved live on 5 Dec: Composio rejects role 2 with 'Input should be owner, co_owner, editor...'."
     }
    ]
   },

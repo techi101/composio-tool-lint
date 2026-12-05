@@ -7,3 +7,4 @@ __pycache__/
 fetch_log.txt
 findings.json
 .wrangler/
+site_audit/
