@@ -6,9 +6,11 @@
 
 All 120,659 tools in Composio's public catalogue, fetched from the tools API on 5 Dec 2026:
 
-- **127 tools in 49 toolkits** show an example their own schema rejects (223 findings after deduplicating by tool, parameter and rule). Most affected: Lark, Stripe, Semrush, Procore.
-- Breaking rules: 77 examples of the wrong type, 74 examples outside the parameter's enum (Outlook `placeType`, Zendesk `dropdown`, Zoom role `2`, Gmail label colours), 54 object examples written as Python text instead of JSON (Stripe `created` filters such as `{'gte': 1609459200}`), 7 regex failures (Bitbucket UUID in braces, Confluence key where digits are required, Google Keep `notes/` prefix), 6 out of range (PayPal `page_size` 25 with a max of 20), 4 descriptions that list values the enum rejects, 1 default outside its enum.
-- 10 findings were fetched again from the live API on 5 Dec 2026: all 10 still broken, several in versions regenerated that week.
+- **42 tools tell agents to send a value their own schema rejects**: the example or the description gives a value outside the parameter's enum, pattern or limits. Fix first (checked by hand): Outlook and Microsoft 365 `placeType` (`room` vs `microsoft.graph.room`), Zoom whiteboard `role` (`2` vs `editor`), PayPal `page_size` (25, max 20), Zendesk `dropdown`, Confluence `propertyId`, Bitbucket UUID in braces.
+- **60 more tools have misleading examples** that a model usually works around: object examples written as Python text instead of JSON (Stripe `created` filters such as `{'gte': 1609459200}`), wrong types, `'0'` where the enum holds `0`, and Gmail colour names the description says the server maps.
+- **28 legacy tools** (version `00000000_00`, never regenerated; mostly Lark) carry examples scraped from old vendor docs. Listed, not counted.
+- Google Keep `note_id`: the example is fine; the pattern `^[^/]+$` rejects the `notes/{id}` form the description accepts, so the pattern is what needs fixing.
+- 10 findings were fetched again from the live API on 5 Dec 2026: all 10 still broken.
 - Not counted as breaking: 2,481 stringified values, 2,051 single-item list examples, 102 number/text mix-ups, 30,767 parameters with no description.
 
 ![Tool Lint page](docs/screenshot.png)

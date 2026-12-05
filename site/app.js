@@ -30,7 +30,17 @@
 
   function start(d) {
     const t = d.totals;
-    $("#headline").textContent = fmt(t.breaking_tools) + " Composio tools show agents an example their own schema rejects";
+    const tr = d.tiers;
+    $("#headline").textContent = fmt(tr.blocks.tools) + " Composio tools tell agents to send a value their own schema rejects";
+    $("#lede2").textContent = "Another " + fmt(tr.misleads.tools) + " tools have badly written examples (Python text instead of JSON, wrong types) and " +
+      fmt(tr.legacy.tools) + " are legacy tools that were never regenerated. They are listed below but not counted in the headline. " +
+      "Nothing was run: this compares each schema with itself.";
+    const firstList = $("#first");
+    d.featured.forEach((f, i) => firstList.append(h("li", {},
+      h("span", { class: "fn" }, String(i + 1)),
+      h("div", { style: "min-width:0" }, h("div", { class: "fn" }, tkName(f.toolkit) + ": " + f.name), h("div", { class: "fp" }, f.param)),
+      h("div", { class: "fw" }, f.why),
+      h("button", { type: "button", onclick: () => { select(f.toolkit, true); $("#main").scrollIntoView({ behavior: "smooth", block: "start" }); } }, "Open"))));
     $("#scan").textContent = "All " + fmt(t.tools_checked) + " Composio tools checked, " + longDate(d.generated_at);
 
     const items = d.toolkits;
@@ -39,7 +49,7 @@
     for (const k of items) {
       const b = h("button", { class: "tk", type: "button", "aria-current": "false", onclick: () => select(k.slug, true) },
         logo(k.slug, ""), h("span", { class: "nm" }, k.live ? h("span", { class: "dot", title: "Re-checked live" }) : null, tkName(k.slug)),
-        h("span", { class: "ct" }, plural(k.findings, "finding")));
+        h("span", { class: "ct" }, k.blocks_tools ? plural(k.blocks_tools, "blocking tool") : plural(k.findings, "finding")));
       buttons.set(k.slug, b); list.append(b);
       pick.append(h("option", { value: k.slug }, tkName(k.slug) + " (" + plural(k.findings, "finding") + ")"));
     }
@@ -113,7 +123,9 @@
           h("div", { class: "nm" }, it.name),
           h("div", { class: "slug id" }, it.tool),
           h("div", { class: "rl" }, "Parameter ", h("span", { class: "pill" }, it.param), " · ", it.rule_label)),
-        it.live ? h("span", { class: "live", title: "Fetched from the live tools API on " + d.live_checked_at }, "Re-checked live, version " + it.live.version) : null),
+        h("div", { class: "fd-tags" },
+          h("span", { class: "tier " + it.tier }, it.tier === "blocks" ? "Blocks a call" : it.tier === "misleads" ? "Misleading example" : "Legacy tool"),
+          it.live ? h("span", { class: "live", title: "Fetched from the live tools API on " + d.live_checked_at }, "Re-checked live, version " + it.live.version) : null)),
       h("div", { class: "cmp" },
         h("div", {}, h("h4", {}, isDesc ? "What the description tells the agent" : "Example shown to the agent"),
           isDesc && desc ? h("div", { class: "v bad", style: "font-family:var(--sans);font-size:13.5px" }, "“" + desc + "”") : values(it.examples, "bad"),
@@ -144,7 +156,7 @@
           h("li", {}, fmt(t.live_rechecked) + " findings were fetched again from the live API on " + longDate(d.live_checked_at) + ": " + fmt(t.live_still_broken) + " of " + fmt(t.live_rechecked) + " still broken."))),
         h("div", {}, h("h3", {}, "Limits"), h("ul", {},
           h("li", {}, "It does not prove the provider rejects the call at runtime. Composio may coerce some values before sending them."),
-          h("li", {}, "This run covers " + fmt(t.tools_checked) + " of the " + fmt(t.catalogue_tools) + " tools in the catalogue. A full run is next."),
+          h("li", {}, "Severity tiers were set by rule and checked by hand on a sample; 'Fix these first' was checked tool by tool."),
           h("li", {}, "Suggested fixes are heuristics (closest allowed value, the same value as JSON) for a human to review."),
           h("li", {}, "Gmail and Google Super, and Outlook and Microsoft 365, share tool definitions, so some findings appear twice."))),
         h("div", {}, h("h3", {}, "Counts"),

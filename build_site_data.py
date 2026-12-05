@@ -136,6 +136,34 @@ def raw_descriptions(folder):
 COERCE_RX = re.compile(r"automatically (?:mapped|converted|normali[sz]ed)", re.I)
 
 
+# Tiers (reviewed by hand on a sample of the findings):
+#   blocks   - following the schema's own example or description gives a value the schema rejects
+#   misleads - the example is badly written (Python text instead of JSON, wrong type), but a model
+#              usually writes a valid value anyway, or the server says it maps the value
+#   legacy   - tool version 00000000_00: never regenerated, examples scraped from old vendor docs
+LEGACY_VERSION = "00000000_00"
+
+
+def tier_of(item):
+    if item.get("version") == LEGACY_VERSION:
+        return "legacy"
+    if item.get("caveat") or item.get("type_only") or item["rule"] in ("example_not_json", "example_wrong_type"):
+        return "misleads"
+    return "blocks"
+
+
+# Hand-checked findings shown first, with the plain reason an agent fails.
+FEATURED = {
+    ("OUTLOOK_LIST_PLACES", "placeType"): "The description says 'choose from: room, workspace, room_list...' and the examples say 'room', but the enum only accepts microsoft.graph.room. An agent that follows either sends a value the schema rejects.",
+    ("MICROSOFT_365_LIST_PLACES", "placeType"): "Same definition as Outlook: description and examples say 'room', the enum wants microsoft.graph.room.",
+    ("ZOOM_ADD_WHITEBOARD_COLLABORATOR", "collaborators[].role"): "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'.",
+    ("PAYPAL_LIST_WEB_PROFILES", "page_size"): "The example is 25 but the maximum is 20.",
+    ("ZENDESK_CREATE_TICKET_FIELD", "type"): "The example 'dropdown' is in neither the enum nor the description's own list (Zendesk calls it 'tagger').",
+    ("CONFLUENCE_UPDATE_SPACE_PROPERTY", "propertyId"): "The description says the id is numeric and the pattern requires digits, but the example is a text key.",
+    ("BITBUCKET_CREATE_PULL_REQUEST", "reviewers[].uuid"): "The example wraps the UUID in braces, which the parameter's own pattern rejects.",
+}
+
+
 def main(argv):
     src = argv[0] if argv else "findings.json"
     tools_checked = int(argv[1]) if len(argv) > 1 else 16421
@@ -198,15 +226,40 @@ def main(argv):
             item["fix"] = "Add the names to the enum if the server maps them, or switch the examples to palette hex values"
         if f and f.get("still_broken"):
             item["live"] = {"version": f["version"], "still_broken": True}
+        if tool.startswith("GOOGLEKEEP_") and rule == "example_fails_pattern":
+            # The description says "notes/{id}" is accepted, so the pattern is what is wrong.
+            item["fix"] = "The description accepts the notes/ prefix, so relax the pattern to ^(notes/)?[^/]+$"
+            item["fixed"] = [None for _ in item["fixed"]]
+        allowed_str = {str(a) for a in (full_enum or r0.get("allowed") or [])}
+        # '0' where the enum holds 0: a type slip most clients coerce, not a wrong value.
+        item["type_only"] = rule == "example_not_in_enum" and bool(allowed_str) and all(
+            not isinstance(v, (int, float)) and str(v) in allowed_str for v in values)
+        item["tier"] = tier_of(item)
+        if (tool, param) in FEATURED:
+            item["why"] = FEATURED[(tool, param)]
         toolkits[r0["toolkit"]].append(item)
 
     tk_list = []
     for slug, items in toolkits.items():
         order = {"example_not_in_enum": 0, "example_fails_pattern": 1, "description_vs_enum": 2}
         items.sort(key=lambda x: (not x.get("live"), x["tool"], order.get(x["rule"], 3), x["param"]))
+        tier_rank = {"blocks": 0, "misleads": 1, "legacy": 2}
+        items.sort(key=lambda x: (not x.get("why"), tier_rank[x["tier"]], not x.get("live"), x["tool"], x["param"]))
         tk_list.append({"slug": slug, "tools": len({i["tool"] for i in items}), "findings": len(items),
+                        "blocks_tools": len({i["tool"] for i in items if i["tier"] == "blocks"}),
+                        "featured": sum(1 for i in items if i.get("why")),
                         "live": sum(1 for i in items if i.get("live")), "items": items})
-    tk_list.sort(key=lambda t: (-t["tools"], t["slug"]))
+    tk_list.sort(key=lambda t: (-t["featured"], -t["blocks_tools"], -t["tools"], t["slug"]))
+    all_items = [i for t in tk_list for i in t["items"]]
+    tiers = {k: {"tools": len({i["tool"] for i in all_items if i["tier"] == k}),
+                 "findings": sum(1 for i in all_items if i["tier"] == k)} for k in ("blocks", "misleads", "legacy")}
+    featured, seen = [], set()
+    for t in tk_list:
+        for i in t["items"]:
+            if i.get("why") and (i["tool"], i["param"]) not in seen:
+                seen.add((i["tool"], i["param"]))
+                featured.append({"toolkit": t["slug"], **{k: i[k] for k in ("tool", "name", "param", "why")},
+                                 "live": bool(i.get("live"))})
 
     out = {
         "generated_at": datetime.date.today().isoformat(),
@@ -224,6 +277,8 @@ def main(argv):
             "live_rechecked": len(fresh),
             "live_still_broken": sum(1 for f in fresh if f.get("still_broken")),
         },
+        "tiers": tiers,
+        "featured": featured,
         "rules": rules,
         "toolkits": tk_list,
     }

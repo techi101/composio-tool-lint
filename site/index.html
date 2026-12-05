@@ -156,6 +156,24 @@ footer p{margin:0 0 6px;max-width:90ch}
   .fix{flex-direction:column;gap:2px}
   .top small{display:none}
 }
+.lede2{color:var(--ink-2);font-size:14px;margin-top:10px;max-width:760px}
+.first{max-width:1240px;margin:8px auto 28px;padding:0 20px}
+.first h2{font-size:18px;font-weight:600;margin:0}
+.first-sub{color:var(--ink-2);font-size:13.5px;margin:4px 0 12px}
+.first-list{list-style:none;margin:0;padding:0;border:1px solid var(--rule);background:#fff}
+.first-list li{display:grid;grid-template-columns:28px minmax(0,220px) minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 16px;border-top:1px solid var(--rule)}
+.first-list li:first-child{border-top:0}
+.first-list .fn{font-weight:600;font-size:14px}
+.first-list .fp{font-family:var(--mono);font-size:12px;color:var(--blue);overflow-wrap:anywhere}
+.first-list .fw{font-size:13.5px;color:var(--ink-2)}
+.first-list button{font:inherit;font-size:13px;border:1px solid var(--rule-2);background:#fff;padding:4px 10px;cursor:pointer;white-space:nowrap}
+.first-list button:hover,.first-list button:focus-visible{border-color:var(--blue);color:var(--blue)}
+.tier{display:inline-block;font-size:12px;padding:2px 8px;border:1px solid;white-space:nowrap;margin-right:6px}
+.tier.blocks{color:var(--deny);border-color:var(--deny-line);background:var(--deny-soft)}
+.tier.misleads{color:#8a5a00;border-color:#e8cf9a;background:#fff8e8}
+.tier.legacy{color:var(--ink-2);border-color:var(--rule-2);background:var(--canvas)}
+.fd-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media (max-width:720px){.first{padding:0 16px}.first-list li{grid-template-columns:24px minmax(0,1fr);}.first-list .fw,.first-list button{grid-column:2}}
 </style>
 </head>
 <body>
@@ -166,12 +184,19 @@ footer p{margin:0 0 6px;max-width:90ch}
 
 <div class="intro">
   <h1 id="headline">Some Composio tools show agents an example their own schema rejects</h1>
-  <p id="lede">Agents copy the example values in a tool's input schema, so when the example breaks the tool's own enum, pattern or type, the call the agent builds is invalid before it reaches the provider.</p>
+  <p id="lede">In these tools, the example or the description tells the agent to send a value that the parameter's own enum, pattern or limit rules out. An agent that follows the schema sends an invalid argument.</p>
+  <p id="lede2" class="lede2"></p>
 </div>
+
+<section class="first" aria-labelledby="first-h">
+  <h2 id="first-h">Fix these first</h2>
+  <p class="first-sub">Checked by hand against the raw schema. Each one gives the agent a value its own schema rejects.</p>
+  <ol class="first-list" id="first"></ol>
+</section>
 
 <div class="ws">
   <aside class="rail" aria-label="Toolkits">
-    <div class="rail-head"><b>Toolkits with breaking examples</b><span id="railcount"></span></div>
+    <div class="rail-head"><b>All findings by toolkit</b><span id="railcount"></span></div>
     <div class="list" id="list"></div>
     <div class="rail-foot"><span class="dot"></span>Re-checked against the live API</div>
   </aside>
