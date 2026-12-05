@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool Lint</title>
+<meta name="description" content="Composio tools whose own example values fail their own input schema, with a suggested fix for each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#f6f6f6; --surface:#ffffff; --ink:#0f0f0f; --ink-2:#55555c; --ink-3:#8b8b93;
+  --rule:#e2e2e2; --rule-2:#cfcfd4;
+  --blue:#0007cd; --blue-soft:#eef0ff;
+  --grant:#0b7a57; --grant-soft:#e5f8f1; --grant-line:#4addb1;
+  --deny:#c42b2b; --deny-soft:#fdeeee; --deny-line:#f0b4b4;
+  --sans:Geist,ui-sans-serif,system-ui,sans-serif; --mono:"Geist Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--canvas);color:var(--ink);font:14px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue);text-underline-offset:2px}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.id{font-family:var(--mono);font-size:12.5px}
+code,.mono{font-family:var(--mono);font-size:12.5px}
+
+/* top bar */
+.top{background:var(--surface);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}
+.glyph{width:20px;height:20px;background:var(--blue);display:grid;place-items:center}
+.glyph i{width:8px;height:8px;background:#fff}
+.top small{color:var(--ink-3);font-size:13px}
+
+/* intro */
+.intro{max-width:1240px;margin:0 auto;padding:28px 20px 20px}
+.intro h1{font-size:26px;line-height:1.25;font-weight:600;letter-spacing:-.015em;margin:0;max-width:36ch}
+.intro p{margin:10px 0 0;color:var(--ink-2);max-width:74ch;font-size:15px}
+
+/* workspace */
+.ws{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:0;align-items:start}
+.rail{background:var(--surface);border:1px solid var(--rule);border-right:0;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
+.rail-head{padding:12px 14px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.rail-head b{font-weight:600}
+.rail-head span{color:var(--ink-3);font-size:12.5px;white-space:nowrap}
+.list{overflow:auto;flex:1;padding:6px 0}
+.tk{display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:8px 14px;cursor:pointer;border-left:3px solid transparent}
+.tk:hover{background:var(--canvas)}
+.tk[aria-current="true"]{background:var(--blue-soft);border-left-color:var(--blue)}
+.tk .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk .ct{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.tk .dot{display:inline-block;width:6px;height:6px;background:var(--deny);margin-right:6px;vertical-align:middle}
+.logo{display:block;object-fit:contain;background:#fff}
+.tk .logo{width:20px;height:20px}
+.rail-foot{border-top:1px solid var(--rule);padding:10px 14px;color:var(--ink-3);font-size:12.5px}
+.rail-foot .dot{display:inline-block;width:6px;height:6px;background:var(--deny);margin-right:6px;vertical-align:middle}
+.pick{display:none}
+
+.main{background:var(--surface);border:1px solid var(--rule);min-height:600px;min-width:0}
+.mhead{padding:20px 24px;border-bottom:1px solid var(--rule);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:flex-end}
+.mhead h2{font-size:22px;font-weight:600;margin:0;letter-spacing:-.01em}
+.mhead .ttl{display:flex;align-items:center;gap:14px;min-width:0}
+.mhead .ttl .logo{width:40px;height:40px;padding:6px;border:1px solid var(--rule);flex:none}
+.mhead .sum{color:var(--ink-2);margin:4px 0 0}
+.mhead .sum b{color:var(--ink);font-weight:600}
+.state{font-size:12.5px;padding:3px 8px;border:1px solid;white-space:nowrap}
+.state.live{color:var(--deny);border-color:var(--deny-line);background:var(--deny-soft)}
+.state.snap{color:var(--ink-2);border-color:var(--rule-2);background:var(--canvas)}
+
+/* findings */
+.finds{padding:8px 24px 24px}
+.fd{border:1px solid var(--rule);margin-top:16px}
+.fd-h{padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:flex-start;border-bottom:1px solid var(--rule)}
+.fd-h .nm{font-weight:600;font-size:15px}
+.fd-h .slug{color:var(--ink-3);margin-top:2px;overflow-wrap:anywhere}
+.fd-h .rl{color:var(--ink-2);font-size:13px;margin-top:6px}
+.fd-h .rl .pill{font-family:var(--mono);font-size:12.5px;background:var(--blue-soft);color:var(--blue);padding:1px 6px}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--deny);border:1px solid var(--deny-line);background:var(--deny-soft);padding:2px 8px;white-space:nowrap}
+.live::before{content:"";width:6px;height:6px;background:var(--deny)}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cmp > div{padding:12px 16px;min-width:0}
+.cmp > div + div{border-left:1px solid var(--rule)}
+.cmp h4{margin:0 0 8px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
+.vals{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.vals.inline{flex-direction:row;flex-wrap:wrap;gap:6px}
+.vals.inline .v{display:inline-block}
+.fix .vals{margin-top:8px}
+.cav{margin:0 16px 12px;padding:10px 12px;border:1px solid #f1d29a;background:#fff7e6;font-size:13px;color:#5c3b00}
+.cav b{font-weight:600;color:#8a5300}
+.cav p{margin:4px 0 0}
+.cav q{font-style:normal}
+.v{font-family:var(--mono);font-size:12.5px;padding:3px 8px;overflow-wrap:anywhere;display:block;line-height:1.55}
+.v.bad{background:var(--deny-soft);color:var(--deny);border-left:2px solid var(--deny)}
+.v.ok{background:var(--grant-soft);color:var(--grant);border-left:2px solid var(--grant)}
+.v.neutral{background:var(--canvas);color:var(--ink-2);border-left:2px solid var(--rule-2)}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{font-family:var(--mono);font-size:12px;border:1px solid var(--rule);padding:1px 6px;color:var(--ink-2);background:var(--surface)}
+.chip.sw{display:inline-flex;align-items:center;gap:5px}
+.chip.sw i{width:10px;height:10px;border:1px solid rgba(0,0,0,.15)}
+.more{border:0;background:none;color:var(--blue);font-size:12.5px;padding:1px 4px;cursor:pointer}
+.note{color:var(--ink-3);font-size:12.5px;margin:8px 0 0}
+.fix{border-top:1px solid var(--rule);padding:10px 16px;display:flex;gap:10px;align-items:baseline;background:#fbfbfc}
+.fix b{font-weight:600;font-size:13px;flex:none}
+.fix > span{color:var(--ink);font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.desc{padding:0 16px 12px;color:var(--ink-2);font-size:13px}
+.desc q{font-style:normal;color:var(--ink)}
+
+/* checked */
+.checked{max-width:1240px;margin:0 auto;padding:40px 20px 0}
+.checked h2{font-size:18px;font-weight:600;margin:0 0 6px}
+.checked > p{color:var(--ink-2);margin:0 0 18px;max-width:72ch}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--surface);border:1px solid var(--rule)}
+.cgrid > div{padding:18px 20px;border-left:1px solid var(--rule);min-width:0}
+.cgrid > div:first-child{border-left:0}
+.cgrid h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.cgrid p,.cgrid li{color:var(--ink-2);font-size:13.5px;margin:0 0 8px}
+.cgrid ol,.cgrid ul{margin:0;padding-left:18px}
+.counts{list-style:none;padding:0 !important;margin:0}
+.counts li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:6px 0;border-top:1px solid var(--rule);margin:0 !important}
+.counts li:first-child{border-top:0}
+.counts li b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.cgrid .csub{color:var(--ink-3);font-size:12.5px;margin:14px 0 2px;padding-top:10px;border-top:1px solid var(--rule)}
+.run{margin-top:16px;background:var(--surface);border:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.run > div{padding:18px 20px;min-width:0}
+.run > div + div{border-left:1px solid var(--rule)}
+.run h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.run p{color:var(--ink-2);font-size:13.5px;margin:0 0 8px}
+.term{background:#0f0f12;color:#e8e8ee;font:12.5px/1.65 var(--mono);padding:14px 16px;overflow-x:auto;margin:0;white-space:pre}
+.term .c{color:#8b8b93}
+.term .p{color:#7f86ff}
+footer{max-width:1240px;margin:0 auto;padding:28px 20px 48px;color:var(--ink-3);font-size:12.5px}
+footer p{margin:0 0 6px;max-width:90ch}
+.err{max-width:1240px;margin:24px auto;padding:16px 20px;color:var(--deny)}
+
+@media (max-width:900px){
+  .ws{grid-template-columns:1fr}
+  .rail{display:none}
+  .pick{display:block;margin:16px 16px 0;width:calc(100% - 32px);height:40px;border:1px solid var(--rule-2);background:var(--surface);font:15px var(--sans);padding:0 10px;color:var(--ink);border-radius:0}
+  .cgrid,.run{grid-template-columns:1fr}
+  .cgrid > div,.run > div + div{border-left:0;border-top:1px solid var(--rule)}
+  .cgrid > div:first-child{border-top:0}
+}
+@media (max-width:620px){
+  .cmp{grid-template-columns:1fr}
+  .cmp > div + div{border-left:0;border-top:1px solid var(--rule)}
+}
+@media (max-width:520px){
+  .intro h1{font-size:22px}
+  .mhead{padding:16px}
+  .finds{padding:4px 12px 16px}
+  .fd-h,.cmp > div,.fix{padding-left:12px;padding-right:12px}
+  .desc{padding:0 12px 12px}
+  .fix{flex-direction:column;gap:2px}
+  .top small{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand"><span class="glyph"><i></i></span>Tool Lint</div>
+  <small id="scan">Schema self-check of Composio's public tool catalogue</small>
+</div></header>
+
+<div class="intro">
+  <h1 id="headline">Some Composio tools show agents an example their own schema rejects</h1>
+  <p id="lede">Agents copy the example values in a tool's input schema, so when the example breaks the tool's own enum, pattern or type, the call the agent builds is invalid before it reaches the provider.</p>
+</div>
+
+<div class="ws">
+  <aside class="rail" aria-label="Toolkits">
+    <div class="rail-head"><b>Toolkits with breaking examples</b><span id="railcount"></span></div>
+    <div class="list" id="list"></div>
+    <div class="rail-foot"><span class="dot"></span>Re-checked against the live API</div>
+  </aside>
+  <main class="main" id="main">
+    <select class="pick" id="pick" aria-label="Choose a toolkit"></select>
+    <div id="view"></div>
+  </main>
+</div>
+
+<section class="checked" id="checked"></section>
+<footer id="foot"></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

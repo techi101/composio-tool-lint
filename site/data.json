@@ -1,0 +1,5816 @@
+{
+ "generated_at": "2026-12-05",
+ "live_checked_at": "2026-12-05",
+ "source": "findings.json",
+ "totals": {
+  "tools_checked": 120659,
+  "catalogue_tools": 120657,
+  "findings": 35681,
+  "breaking_rows": 280,
+  "breaking_unique": 223,
+  "breaking_tools": 127,
+  "breaking_toolkits": 49,
+  "warn_rows": 35401,
+  "live_rechecked": 10,
+  "live_still_broken": 10
+ },
+ "rules": [
+  {
+   "rule": "example_not_in_enum",
+   "severity": "breaks",
+   "label": "Example value is not one of the allowed values",
+   "count": 112
+  },
+  {
+   "rule": "default_not_in_enum",
+   "severity": "breaks",
+   "label": "Default value is not one of the allowed values",
+   "count": 1
+  },
+  {
+   "rule": "example_fails_pattern",
+   "severity": "breaks",
+   "label": "Example string does not match the parameter's pattern",
+   "count": 7
+  },
+  {
+   "rule": "example_wrong_type",
+   "severity": "breaks",
+   "label": "Example has the wrong type (for example a number given as text)",
+   "count": 78
+  },
+  {
+   "rule": "example_out_of_range",
+   "severity": "breaks",
+   "label": "Example is outside the minimum/maximum or length limits",
+   "count": 6
+  },
+  {
+   "rule": "required_missing",
+   "severity": "breaks",
+   "label": "A required parameter is not defined in the schema",
+   "count": 0
+  },
+  {
+   "rule": "description_vs_enum",
+   "severity": "breaks",
+   "label": "The description lists values the allowed list rejects",
+   "count": 4
+  },
+  {
+   "rule": "example_not_json",
+   "severity": "breaks",
+   "label": "Object/list example is not valid JSON (for example Python quotes)",
+   "count": 72
+  },
+  {
+   "rule": "example_number_vs_text",
+   "severity": "warn",
+   "label": "Example is a number where text is expected, or the reverse",
+   "count": 102
+  },
+  {
+   "rule": "example_stringified",
+   "severity": "warn",
+   "label": "Example is the right value written as text (for example \"true\" for a boolean)",
+   "count": 2481
+  },
+  {
+   "rule": "array_example_is_item",
+   "severity": "warn",
+   "label": "List parameter whose example is a single item, not a list",
+   "count": 2051
+  },
+  {
+   "rule": "no_param_description",
+   "severity": "warn",
+   "label": "Parameter has no description",
+   "count": 30767
+  }
+ ],
+ "toolkits": [
+  {
+   "slug": "lark",
+   "tools": 23,
+   "findings": 63,
+   "live": 0,
+   "items": [
+    {
+     "tool": "LARK_CALENDAR_OBTAIN_AN_EVENT",
+     "name": "Calendar obtain an event",
+     "param": "max_attendee_num",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "false"
+     ],
+     "fixed": [
+      "false"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON integer"
+     ],
+     "accepts_total": null,
+     "description": "The maximum number of invitees returned. Call Get event invitee list to get complete invitee information of the event. Example value: false Default value: 10 Data validation rules: - Maximum value: 100"
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_DEPARTMENT",
+     "name": "Contacts create department",
+     "param": "body.department.custom_field_values[].enum_value.enum_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Type of Enum"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: 1, 2",
+     "accepts": [
+      "1",
+      "2"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_DEPARTMENT",
+     "name": "Contacts create department",
+     "param": "body.department.custom_field_values[].text_value.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_DEPARTMENT",
+     "name": "Contacts create department",
+     "param": "body.department.name.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_EMPLOYEE",
+     "name": "Contacts create employee",
+     "param": "body.employee.custom_field_values[].text_value.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_EMPLOYEE",
+     "name": "Contacts create employee",
+     "param": "body.employee.custom_field_values[].url_value.link_text.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_EMPLOYEE",
+     "name": "Contacts create employee",
+     "param": "body.employee.name.name.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_CREATE_EMPLOYEE",
+     "name": "Contacts create employee",
+     "param": "body.employee.work_station.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_GET_DEPARTMENTAL_INFORMATION_IN_BULK",
+     "name": "Contacts get departmental information in bulk",
+     "param": "employee_id_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "user_id"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: open_id, union_id, employee_id, Enterprise, Through",
+     "accepts": [
+      "open_id",
+      "union_id",
+      "employee_id",
+      "Enterprise",
+      "Through"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "此次调用中使用的用户ID的类型"
+    },
+    {
+     "tool": "LARK_CONTACTS_GET_EMPLOYEE_INFORMATION_IN_BULK",
+     "name": "Contacts get employee information in bulk",
+     "param": "employee_id_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "user_id"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: open_id, union_id, employee_id, Enterprise, Through",
+     "accepts": [
+      "open_id",
+      "union_id",
+      "employee_id",
+      "Enterprise",
+      "Through"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "此次调用中使用的用户ID的类型"
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_DEPARTMENT",
+     "name": "Contacts update department",
+     "param": "body.department.custom_field_values[].text_value.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_DEPARTMENT",
+     "name": "Contacts update department",
+     "param": "body.department.custom_field_values[].url_value.link_text.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_DEPARTMENT",
+     "name": "Contacts update department",
+     "param": "body.department.name.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_EMPLOYEE_INFORMATION",
+     "name": "Contacts update employee information",
+     "param": "body.employee.custom_field_values[].text_value.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_EMPLOYEE_INFORMATION",
+     "name": "Contacts update employee information",
+     "param": "body.employee.custom_field_values[].url_value.link_text.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_EMPLOYEE_INFORMATION",
+     "name": "Contacts update employee information",
+     "param": "body.employee.name.name.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_CONTACTS_UPDATE_EMPLOYEE_INFORMATION",
+     "name": "Contacts update employee information",
+     "param": "body.employee.work_station.i18n_value",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"zh_cn\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_ADD_WIKI_SPACE_MEMBERS",
+     "name": "Docs add wiki space members",
+     "param": "need_notification",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "True/fasle"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null,
+     "description": "Whether to notify the other party after adding permissions Example value: True/fasle"
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_BLOCK",
+     "name": "Docs create block",
+     "param": "body.children[].okr_key_result.content",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "E=mc^2\\n"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_BLOCK",
+     "name": "Docs create block",
+     "param": "body.children[].okr_objective.content",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "E=mc^2\\n"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_NESTED_BLOCKS",
+     "name": "Docs create nested blocks",
+     "param": "body.descendants[].okr_key_result.content",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "E=mc^2\\n"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_NESTED_BLOCKS",
+     "name": "Docs create nested blocks",
+     "param": "body.descendants[].okr_objective.content",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "E=mc^2\\n"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_NODE",
+     "name": "Docs create node",
+     "param": "body.node_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Origin/shortcut"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: origin, shortcut",
+     "accepts": [
+      "origin",
+      "shortcut"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_NODE",
+     "name": "Docs create node",
+     "param": "body.obj_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Doc/sheet/mindnote"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: doc, sheet, mindnote, bitable, file ...",
+     "accepts": [
+      "doc",
+      "sheet",
+      "mindnote",
+      "bitable",
+      "file",
+      "docx"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].connector.captions.data[].font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].connector.captions.data[].rich_text.paragraphs[].elements[].link_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].connector.captions.data[].rich_text.paragraphs[].elements[].mention_doc_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].connector.captions.data[].rich_text.paragraphs[].elements[].mention_user_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].connector.captions.data[].rich_text.paragraphs[].elements[].text_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].mind_map_root.type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "left_right"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: mind_map_text, mind_map_full_round_rect, mind_map_round_rect",
+     "accepts": [
+      "mind_map_text",
+      "mind_map_full_round_rect",
+      "mind_map_round_rect"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.cells[].text.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.cells[].text.rich_text.paragraphs[].elements[].link_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.cells[].text.rich_text.paragraphs[].elements[].mention_doc_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.cells[].text.rich_text.paragraphs[].elements[].mention_user_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.cells[].text.rich_text.paragraphs[].elements[].text_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.meta.text.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.meta.text.rich_text.paragraphs[].elements[].link_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.meta.text.rich_text.paragraphs[].elements[].mention_doc_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.meta.text.rich_text.paragraphs[].elements[].mention_user_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.meta.text.rich_text.paragraphs[].elements[].text_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].text.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].text.rich_text.paragraphs[].elements[].link_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].text.rich_text.paragraphs[].elements[].mention_doc_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].text.rich_text.paragraphs[].elements[].mention_user_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].text.rich_text.paragraphs[].elements[].text_element.text_style.font_weight",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Bold"
+     ],
+     "fixed": [
+      "bold"
+     ],
+     "fix": "Use \"bold\"",
+     "accepts": [
+      "regular",
+      "bold"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].mind_map_node.z_index",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "layout"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type integer",
+     "accepts": [
+      "a JSON integer"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.cells[].text",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "sample copy"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].table.meta.text",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "sample copy"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_CREATE_WHITEBOARD_NODE",
+     "name": "Docs create whiteboard node",
+     "param": "body.nodes[].text",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "sample copy"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_MOVE_DOCUMENT_TO_WIKI",
+     "name": "Docs move document to wiki",
+     "param": "body.obj_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Doc"
+     ],
+     "fixed": [
+      "doc"
+     ],
+     "fix": "Use \"doc\"",
+     "accepts": [
+      "doc",
+      "sheet",
+      "bitable",
+      "mindnote",
+      "docx",
+      "file"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_DOCS_PATCH_FORM_FIELD",
+     "name": "Docs patch form field",
+     "param": "body.visible",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "true,"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_DOCS_UPDATE_RECORDS",
+     "name": "Docs update records",
+     "param": "body.records[].fields",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"Multiline"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_EMAIL_BATCH_GET_EMAIL_DETAILS",
+     "name": "Email batch get email details",
+     "param": "body.format",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "Full"
+     ],
+     "fixed": [
+      "full"
+     ],
+     "fix": "Use \"full\" or \"plain_text_full\"",
+     "accepts": [
+      "full",
+      "plain_text_full",
+      "metadata"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_GROUP_CHAT_CREATE_BLOCKS_IN_GROUP_ANNOUNCEMENT",
+     "name": "Group chat create blocks in group announcement",
+     "param": "body.children[].okr_key_result.content",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "E=mc^2\\n"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_GROUP_CHAT_CREATE_BLOCKS_IN_GROUP_ANNOUNCEMENT",
+     "name": "Group chat create blocks in group announcement",
+     "param": "body.children[].okr_objective.content",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "E=mc^2\\n"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_GROUP_CHAT_GET_MEMBER_SPEECH_SCOPE",
+     "name": "Group chat get member speech scope",
+     "param": "page_size",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "dmJCRHhpd3JRbGV1VEVNRFFyTitRWDY5ZFkybmYrMEUwMUFYT0VMMWdENEtuYUhsNUxGMDIwemtvdE5ORjBNQQ"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type integer",
+     "accepts": [
+      "a JSON integer"
+     ],
+     "accepts_total": null,
+     "description": "Example value: dmJCRHhpd3JRbGV1VEVNRFFyTitRWDY5ZFkybmYrMEUwMUFYT0VMMWdENEtuYUhsNUxGMDIwemtvdE5ORjBNQQ im.v1.type.list_moderator.prop.user_id.string.example=$$$4d7a3c6g"
+    },
+    {
+     "tool": "LARK_OKR_CREATE_OKR_PROGRESS_RECORD",
+     "name": "Okr create okr progress record",
+     "param": "body.target_type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "00000000_00",
+     "examples": [
+      "1"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: 2, 3",
+     "accepts": [
+      "2",
+      "3"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "LARK_OKR_CREATE_OKR_PROGRESS_RECORD",
+     "name": "Okr create okr progress record",
+     "param": "body.source_url",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "00000000_00",
+     "examples": [
+      "www.baidu.com"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the example match ^https?://.*$",
+     "accepts": [
+      "pattern ^https?://.*$"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_SEARCH_DOCUMENT_SEARCH",
+     "name": "Search document search",
+     "param": "body.doc_filter",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"folder_tokens\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_SEARCH_DOCUMENT_SEARCH",
+     "name": "Search document search",
+     "param": "body.wiki_filter",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "00000000_00",
+     "examples": [
+      "{\"creator_ids\":"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_TASKS_CREATE_SUBTASK",
+     "name": "Tasks create subtask",
+     "param": "body.due",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "1675742789470"
+     ],
+     "fixed": [
+      "1675742789470"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_TASKS_CREATE_TASK",
+     "name": "Tasks create task",
+     "param": "body.due",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "1675742789470"
+     ],
+     "fixed": [
+      "1675742789470"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "LARK_TASKS_PATCH_TASK",
+     "name": "Tasks patch task",
+     "param": "body.task.due",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "00000000_00",
+     "examples": [
+      "1675742789470"
+     ],
+     "fixed": [
+      "1675742789470"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "stripe",
+   "tools": 23,
+   "findings": 32,
+   "live": 0,
+   "items": [
+    {
+     "tool": "STRIPE_GET_EVENTS",
+     "name": "Get events",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by creation date range. Use a dictionary with keys 'gt' (exclusive minimum), 'gte' (inclusive minimum), 'lt' (exclusive maximum), 'lte' (inclusive maximum) and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_GET_RADAR_VALUE_LIST_ITEMS",
+     "name": "Get radar value list items",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters value list items by creation date using a dictionary with keys like 'gt' (greater than), 'gte' (greater than or equal to), 'lt' (less than), or 'lte' (less than or equal to) and Unix timestamp values (seconds since epoch)."
+    },
+    {
+     "tool": "STRIPE_GET_V1_RADAR_VALUE_LISTS_OVERVIEW_RADAR_VALUE_LISTS",
+     "name": "Get v1 radar value lists overview radar value lists",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters by creation date. Use a dictionary with keys like 'gte', 'lte', 'gt', 'lt' and Unix timestamp values (e.g., {'gte': 1609459200, 'lte': 1640995200})."
+    },
+    {
+     "tool": "STRIPE_GET_V1_SUBSCRIPTION_SCHEDULES_OVERVIEW2",
+     "name": "Get v1 subscription schedules overview2",
+     "param": "canceled_at",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by cancellation date interval using operators: gt, gte, lt, lte. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_GET_V1_SUBSCRIPTION_SCHEDULES_OVERVIEW2",
+     "name": "Get v1 subscription schedules overview2",
+     "param": "completed_at",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by completion date interval using operators: gt, gte, lt, lte. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_GET_V1_SUBSCRIPTION_SCHEDULES_OVERVIEW2",
+     "name": "Get v1 subscription schedules overview2",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by creation date interval using operators: gt, gte, lt, lte. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_GET_V1_SUBSCRIPTION_SCHEDULES_OVERVIEW2",
+     "name": "Get v1 subscription schedules overview2",
+     "param": "released_at",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by release date interval using operators: gt, gte, lt, lte. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_APPLICATION_FEES",
+     "name": "List application fees",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "A filter on the list based on the object created field. The value can be a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_CHARGES",
+     "name": "List charges",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'lt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"lt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters charges by creation date using a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_CHECKOUT_SESSIONS",
+     "name": "List checkout sessions",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by creation date range using gt (greater than), gte (greater than or equal), lt (less than), lte (less than or equal) for timestamp bounds."
+    },
+    {
+     "tool": "STRIPE_LIST_CUSTOMERS",
+     "name": "List customers",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters by creation date. Use a dictionary with keys like 'gte', 'lte', 'gt', 'lt' and Unix timestamp values (e.g., {'gte': 1609459200, 'lte': 1640995200})."
+    },
+    {
+     "tool": "STRIPE_LIST_DISPUTES",
+     "name": "List disputes",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter disputes by creation date range using timestamps with keys 'gt', 'gte', 'lt', 'lte'."
+    },
+    {
+     "tool": "STRIPE_LIST_FILE_LINKS",
+     "name": "List file links",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters file links by creation date using a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values (e.g., {'gte': 1609459200, 'lte': 1640995200})."
+    },
+    {
+     "tool": "STRIPE_LIST_INVOICES",
+     "name": "List invoices",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter invoices by their creation date. Use keys like 'gt' (greater than), 'gte' (greater than or equal to), 'lt' (less than), 'lte' (less than or equal to) with Unix timestamp values to specify a range."
+    },
+    {
+     "tool": "STRIPE_LIST_INVOICE_PAYMENTS",
+     "name": "List invoice payments",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by creation timestamp. Use keys 'gt' (greater than), 'gte' (greater than or equal), 'lt' (less than), 'lte' (less than or equal) with Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_PAYOUTS",
+     "name": "List payouts",
+     "param": "arrival_date",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters payouts by expected arrival date range. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_PAYOUTS",
+     "name": "List payouts",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'lt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"lt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters payouts by creation date range. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_PLANS",
+     "name": "List plans",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter plans by creation timestamp. Accepts sub-parameters: created.gt (exclusive minimum), created.gte (inclusive minimum), created.lt (exclusive maximum), created.lte (inclusive maximum). Provide Unix timestamp values (e.g., {'gte': 1609459200, 'lte': 1640995200})."
+    },
+    {
+     "tool": "STRIPE_LIST_PRICES",
+     "name": "List prices",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte':1609459200, 'lte':1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by creation timestamp using gt, gte, lt, or lte."
+    },
+    {
+     "tool": "STRIPE_LIST_PRICES",
+     "name": "List prices",
+     "param": "recurring",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'interval':'month'}"
+     ],
+     "fixed": [
+      "{\"interval\": \"month\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter by recurring fields: interval, meter, or usage_type."
+    },
+    {
+     "tool": "STRIPE_LIST_PRODUCTS",
+     "name": "List products",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters products by their creation date range. Provide a dictionary with keys like 'gt' (greater than), 'gte' (greater than or equal to), 'lt' (less than), or 'lte' (less than or equal to) and Unix timestamp values (seconds since epoch). For instance, `{'gte': 1609459200, 'lte': 1640995200}` filters for products created from January 1, 2021, to January 1, 2022."
+    },
+    {
+     "tool": "STRIPE_LIST_RADAR_REVIEWS",
+     "name": "List radar reviews",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'lt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"lt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "A filter on the list based on the object created field. The value can be a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_REPORTING_REPORT_RUNS",
+     "name": "List reporting report runs",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'lt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"lt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters Report Runs by creation date using a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_REVIEWS",
+     "name": "List reviews",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters by creation date. Use a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values (e.g., {'gte': 1609459200, 'lte': 1640995200})."
+    },
+    {
+     "tool": "STRIPE_LIST_SUBSCRIPTIONS",
+     "name": "List subscriptions",
+     "param": "automatic_tax",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'enabled': True}"
+     ],
+     "fixed": [
+      "{\"enabled\": true}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter subscriptions by automatic tax settings, e.g., {'enabled': True}."
+    },
+    {
+     "tool": "STRIPE_LIST_SUBSCRIPTIONS",
+     "name": "List subscriptions",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter subscriptions by creation date using comparison keys (e.g., 'gte', 'lt') and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_SUBSCRIPTIONS",
+     "name": "List subscriptions",
+     "param": "current_period_end",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gt': 1609459200}"
+     ],
+     "fixed": [
+      "{\"gt\": 1609459200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter subscriptions by the end date of the current billing period, using comparison keys (e.g., 'gt', 'gte') and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_SUBSCRIPTIONS",
+     "name": "List subscriptions",
+     "param": "current_period_start",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'lt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"lt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filter subscriptions by the start date of the current billing period, using comparison keys (e.g., 'lt', 'lte') and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_LIST_TOPUPS",
+     "name": "List topups",
+     "param": "amount",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 10000, 'lte': 50000}",
+      "{'gt': 5000}"
+     ],
+     "fixed": [
+      "{\"gte\": 10000, \"lte\": 50000}",
+      "{\"gt\": 5000}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters top-ups by transfer amount using a dictionary with comparison operators like 'gt', 'gte', 'lt', 'lte' and integer values in smallest currency unit (e.g., cents)."
+    },
+    {
+     "tool": "STRIPE_LIST_TOPUPS",
+     "name": "List topups",
+     "param": "created",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'gte': 1609459200, 'lte': 1640995200}",
+      "{'lt': 1640995200}"
+     ],
+     "fixed": [
+      "{\"gte\": 1609459200, \"lte\": 1640995200}",
+      "{\"lt\": 1640995200}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Filters top-ups by creation date using a dictionary with keys like 'gt', 'gte', 'lt', 'lte' and Unix timestamp values."
+    },
+    {
+     "tool": "STRIPE_POST_CUSTOMERS_CUSTOMER_SUBS_SUB_EXPOSED_ID",
+     "name": "Post customers customer subs sub exposed id",
+     "param": "metadata",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261116_00",
+     "examples": [
+      "{'order_id': '6735'}"
+     ],
+     "fixed": [
+      "{\"order_id\": \"6735\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Key-value pairs for custom information. Replaces existing metadata."
+    },
+    {
+     "tool": "STRIPE_UPDATE_SUBSCRIPTION",
+     "name": "Update subscription",
+     "param": "metadata",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261116_00",
+     "examples": [
+      "'''{'order_id': '6735', 'user_segment': 'enterprise'}'''",
+      "'''{}'''"
+     ],
+     "fixed": [
+      "{\"order_id\": \"6735\", \"user_segment\": \"enterprise\"}",
+      "{}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Key-value pairs for custom information (max 50 keys: 40 chars; values: 500 chars). Replaces existing; empty dict removes all."
+    }
+   ]
+  },
+  {
+   "slug": "semrush",
+   "tools": 10,
+   "findings": 18,
+   "live": 0,
+   "items": [
+    {
+     "tool": "SEMRUSH_ADS_COPIES",
+     "name": "Ads copies",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database code."
+    },
+    {
+     "tool": "SEMRUSH_COMPETITORS_IN_ORGANIC_SEARCH",
+     "name": "Competitors in organic search",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database for analysis (e.g., 'us', 'gb'). See Semrush docs for all databases."
+    },
+    {
+     "tool": "SEMRUSH_COMPETITORS_IN_PAID_SEARCH",
+     "name": "Competitors in paid search",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database to query. For available databases, see Semrush API documentation."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_ORGANIC_PAGES",
+     "name": "Domain organic pages",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database for analysis (e.g., 'us', 'gb', 'de'). See Semrush API docs for full list."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_ORGANIC_PAGES",
+     "name": "Domain organic pages",
+     "param": "export_decode",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Set to 0 for URL-encoded response, 1 for decoded (non-converted) response."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_ORGANIC_PAGES",
+     "name": "Domain organic pages",
+     "param": "export_escape",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Set to 1 to wrap report columns in double quotation marks (\"), 0 to disable."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_ORGANIC_SEARCH_KEYWORDS",
+     "name": "Domain organic search keywords",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "The regional database to query (e.g., 'us', 'uk', 'de')."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_ORGANIC_SUBDOMAINS",
+     "name": "Domain organic subdomains",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database to query (e.g., 'us', 'gb'). Refer to Semrush API documentation for a complete list."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_PLA_SEARCH_KEYWORDS",
+     "name": "Domain pla search keywords",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Semrush regional database to query (e.g., 'us', 'gb', 'ca')."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_PLA_SEARCH_KEYWORDS",
+     "name": "Domain pla search keywords",
+     "param": "export_decode",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "If 1, decodes URL-encoded response data; if 0, returns data as a raw URL-encoded string."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_PLA_SEARCH_KEYWORDS",
+     "name": "Domain pla search keywords",
+     "param": "export_escape",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "If 1, wraps report column values in double quotes (e.g., \"value\"); 0 disables wrapping."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_VS_DOMAIN",
+     "name": "Domain vs domain",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database for the query. Refer to `DatabaseEnum` or SEMrush documentation for a complete list."
+    },
+    {
+     "tool": "SEMRUSH_DOMAIN_VS_DOMAIN",
+     "name": "Domain vs domain",
+     "param": "display_sort",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "Kd_desc"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: p0_asc, p0_desc, p1_asc, p1_desc, p2_asc ...",
+     "accepts": [
+      "p0_asc",
+      "p0_desc",
+      "p1_asc",
+      "p1_desc",
+      "p2_asc",
+      "p2_desc",
+      "p3_asc",
+      "p3_desc",
+      "p4_asc",
+      "p4_desc",
+      "nq_asc",
+      "nq_desc"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Sorting criteria: 'columnName_direction' (e.g., 'p0_desc'). See `DomainVsDomainSortOrder` for options."
+    },
+    {
+     "tool": "SEMRUSH_PLA_COMPETITORS",
+     "name": "Pla competitors",
+     "param": "export_decode",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Determines if the response string is URL-encoded. Set to 0 for URL-encoded output, 1 for a non-converted (raw) string."
+    },
+    {
+     "tool": "SEMRUSH_PLA_COMPETITORS",
+     "name": "Pla competitors",
+     "param": "export_escape",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Controls whether report columns are wrapped in double quotation marks. Set to 1 to enable wrapping, 0 to disable."
+    },
+    {
+     "tool": "SEMRUSH_PLA_COPIES",
+     "name": "Pla copies",
+     "param": "database",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "gb"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: us, uk, ca, ru, de ...",
+     "accepts": [
+      "us",
+      "uk",
+      "ca",
+      "ru",
+      "de",
+      "fr",
+      "es",
+      "it",
+      "br",
+      "au",
+      "ar",
+      "be"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Regional database to query (e.g., 'us', 'gb', 'de')."
+    },
+    {
+     "tool": "SEMRUSH_PLA_COPIES",
+     "name": "Pla copies",
+     "param": "export_decode",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "If 0, response is URL-encoded; 1 for decoded response."
+    },
+    {
+     "tool": "SEMRUSH_PLA_COPIES",
+     "name": "Pla copies",
+     "param": "export_escape",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261113_00",
+     "examples": [
+      "0",
+      "1"
+     ],
+     "fixed": [
+      null,
+      null
+     ],
+     "fix": "Use one of: 0, 1",
+     "accepts": [
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "If 1, wraps report columns in double quotes (\"); 0 disables."
+    }
+   ]
+  },
+  {
+   "slug": "procore_core",
+   "tools": 9,
+   "findings": 15,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PROCORE_CORE_CREATE_PDF_TEMPLATE_CONFIG",
+     "name": "Create pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.disclaimer_footer_text",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_CREATE_PDF_TEMPLATE_CONFIG",
+     "name": "Create pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.show_activity_details",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_CREATE_PDF_TEMPLATE_CONFIG",
+     "name": "Create pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.show_status_change",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_SYNC_COMPANY_USERS_V1_0",
+     "name": "Sync company users v1 0",
+     "param": "updates[].avatar",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "avatar.jpg"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_SYNC_COMPANY_USERS_V1_1",
+     "name": "Sync company users v1 1",
+     "param": "updates[].avatar",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "avatar.jpg"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_SYNC_COMPANY_USERS_V1_2",
+     "name": "Sync company users v1 2",
+     "param": "updates[].avatar",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "avatar.jpg"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_COMPANY_USER_V1_0",
+     "name": "Update company user v1 0",
+     "param": "user.avatar",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "avatar.jpg"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_COMPANY_USER_V1_1",
+     "name": "Update company user v1 1",
+     "param": "user.avatar",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "avatar.jpg"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_COMPANY_USER_V1_2",
+     "name": "Update company user v1 2",
+     "param": "user.avatar",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "avatar.jpg"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_DEFAULT_PROJECT_PDF_TEMPLATE_CONFIG",
+     "name": "Update default project pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.disclaimer_footer_text",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_DEFAULT_PROJECT_PDF_TEMPLATE_CONFIG",
+     "name": "Update default project pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.show_activity_details",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_DEFAULT_PROJECT_PDF_TEMPLATE_CONFIG",
+     "name": "Update default project pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.show_status_change",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_PDF_TEMPLATE_CONFIG",
+     "name": "Update pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.disclaimer_footer_text",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_PDF_TEMPLATE_CONFIG",
+     "name": "Update pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.show_activity_details",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_CORE_UPDATE_PDF_TEMPLATE_CONFIG",
+     "name": "Update pdf template config",
+     "param": "body.pdf_template_config.pdf_config_options.show_status_change",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "complete"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "procore_resource_management",
+   "tools": 6,
+   "findings": 12,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_CREATE_EQUIPMENT_STATUS_COMPANY",
+     "name": "Create equipment status company",
+     "param": "body.type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261118_00",
+     "examples": [
+      "Utilised"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: AVAILABLE, UNAVAILABLE, IN_USE",
+     "accepts": [
+      "AVAILABLE",
+      "UNAVAILABLE",
+      "IN_USE"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_CREATE_NEW_MAINTENANCE_RECO_501E5996",
+     "name": "Create new maintenance reco 501e5996",
+     "param": "body.type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261118_00",
+     "examples": [
+      "maintenance type"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: PLANNED, UNPLANNED",
+     "accepts": [
+      "PLANNED",
+      "UNPLANNED"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_CREATE_NEW_MAINTENANCE_RECO_836FABD5",
+     "name": "Create new maintenance reco 836fabd5",
+     "param": "body.type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261118_00",
+     "examples": [
+      "maintenance type"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: PLANNED, UNPLANNED",
+     "accepts": [
+      "PLANNED",
+      "UNPLANNED"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_EQUIPMENT_STATUS_COMPANY",
+     "name": "Update equipment status company",
+     "param": "body.type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261118_00",
+     "examples": [
+      "Available"
+     ],
+     "fixed": [
+      "AVAILABLE"
+     ],
+     "fix": "Use \"AVAILABLE\"",
+     "accepts": [
+      "AVAILABLE",
+      "UNAVAILABLE",
+      "IN_USE"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD",
+     "name": "Update maintenance record",
+     "param": "body.duration",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "4"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD",
+     "name": "Update maintenance record",
+     "param": "body.equipment_id",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "01FJ4G5K8Z3X1D2F6G4H5J6K7L"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD",
+     "name": "Update maintenance record",
+     "param": "body.issue",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "Oil change"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD",
+     "name": "Update maintenance record",
+     "param": "body.start_date",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "2025-05-21"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD_PROJECT",
+     "name": "Update maintenance record project",
+     "param": "body.duration",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "4"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD_PROJECT",
+     "name": "Update maintenance record project",
+     "param": "body.equipment_id",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "01FJ4G5K8Z3X1D2F6G4H5J6K7L"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD_PROJECT",
+     "name": "Update maintenance record project",
+     "param": "body.issue",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "Oil change"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_RESOURCE_MANAGEMENT_UPDATE_MAINTENANCE_RECORD_PROJECT",
+     "name": "Update maintenance record project",
+     "param": "body.start_date",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "2025-05-21"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "googlekeep",
+   "tools": 3,
+   "findings": 3,
+   "live": 0,
+   "items": [
+    {
+     "tool": "GOOGLEKEEP_ADD_COLLABORATORS",
+     "name": "Add collaborators",
+     "param": "note_id",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "00000000_00",
+     "examples": [
+      "notes/example-note-id"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the example match ^[^/]+$",
+     "accepts": [
+      "pattern ^[^/]+$"
+     ],
+     "accepts_total": null,
+     "description": "Bare note ID or full notes/{note_id} parent resource name."
+    },
+    {
+     "tool": "GOOGLEKEEP_DELETE_NOTE",
+     "name": "Delete note",
+     "param": "note_id",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "00000000_00",
+     "examples": [
+      "notes/abc123"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the example match ^[^/]+$",
+     "accepts": [
+      "pattern ^[^/]+$"
+     ],
+     "accepts_total": null,
+     "description": "Bare ID or full notes/{note_id} resource name of the note to permanently delete. The connected user must have OWNER role."
+    },
+    {
+     "tool": "GOOGLEKEEP_REMOVE_COLLABORATORS",
+     "name": "Remove collaborators",
+     "param": "note_id",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "00000000_00",
+     "examples": [
+      "notes/example-note-id"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the example match ^[^/]+$",
+     "accepts": [
+      "pattern ^[^/]+$"
+     ],
+     "accepts_total": null,
+     "description": "Bare note ID or full notes/{note_id} parent resource name."
+    }
+   ]
+  },
+  {
+   "slug": "procore_financials",
+   "tools": 3,
+   "findings": 16,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PROCORE_FINANCIALS_GET_DETAIL_ROWS_FOR_PROJECT_S_BUDGET",
+     "name": "Get detail rows for project s budget",
+     "param": "comparison",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "{\"\\\\\\\"mode\\\\\\\"\": \"\\\\\\\"difference\\\\\\\"\", \"\\\\\\\"column_ids\\\\\\\"\": [\"\\\\\\\"1\\\\\\\"\", \"\\\\\\\"2\\\\\\\"\"], \"\\\\\\\"snapshot_id\\\\\\\"\": \"\\\\\\\"23\\\\\\\"\"}"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type string",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Structure to compare details"
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_GET_SUMMARY_ROWS_FOR_PROJECT_S_BUDGET",
+     "name": "Get summary rows for project s budget",
+     "param": "group_by",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"id\": \"12\", \"tier\": 1, \"type\": \"segment\"}, {\"id\": \"23\", \"type\": \"attribute\"}]"
+     ],
+     "fixed": [
+      "{'id': '12', 'tier': 1, 'type': 'segment'},{'id': '23', 'type': 'attribute'}"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Array of group objects to create hierarchical groupings. Rows will be grouped by the first criterion, \nthen by the second within each first-level group, and so on.\n\nSupported group object types:\n  - WBS segment group\n    Structure:\n      - id: <segment_id>\n      - tier: <segment_tier>\n      - type: 'segment'\n      - values: <array of segment item ids>\n\n    Example:\n    `{\"id\": \"23\", tier: <segment_tier>, \"type\": \"segment\", \"values\": [2, 3]}`\n    \n  - WBS attribute group\n    Structure:\n      - id: <attribute_id>\n      - type: 'attribute'\n      - values: <array of attribute item ids>\n\n    Example:\n    `{\"id\": \"23\", \"type\": \"attribute\", \"values\": [2, 3]}`\n\n**Hierarchical grouping examples**:\n\nMultiple groups (array format):\n```json\n[\n  {\"id\": \"12\", \"tier\": 1, \"type\": \"segment\"},\n  {\"id\": \"23\", \"type\": \"attribute\"}\n]\n```\n\nQuery string example:\n`group_by[0][id]=12&group_by[0][tier]=1&group_by[0][type]=segment&group_by[1][id]=23&group_by[1][type]=attribute`\n\nThis would group rows first by segment ID 12, then by attribute ID 23 within each segment group."
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.budget_days_in_stage",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"budget_days_in_stage\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"budget_days_in_stage\": {\"id\": [1], \"operator\": \"gt\"}}, {\"budget_days_in_stage\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.budget_rom_amount_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"budget_rom_amount_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"budget_rom_amount_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"budget_rom_amount_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.budget_unit_cost_value_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"budget_unit_cost_value_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"budget_unit_cost_value_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"budget_unit_cost_value_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.cost_days_in_stage",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"cost_days_in_stage\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"cost_days_in_stage\": {\"id\": [1], \"operator\": \"gt\"}}, {\"cost_days_in_stage\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.cost_rom_amount",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"cost_rom_amount\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"cost_rom_amount\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"cost_rom_amount\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.cost_unit_cost_value_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"cost_unit_cost_value_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"cost_unit_cost_value_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"cost_unit_cost_value_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.latest_budget_impact_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"latest_budget_impact_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"latest_budget_impact_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"latest_budget_impact_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.latest_cost_amount_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"latest_cost_amount_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"latest_cost_amount_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"latest_cost_amount_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.latest_quote_amount_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"latest_quote_amount_project_currency\": {\"id\": [100, 1000], \"operator\": \"between\"}}, {\"latest_quote_amount_project_currency\": {\"id\": [500], \"operator\": \"gt\"}}, {\"latest_quote_amount_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.latest_revenue_amount_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"latest_revenue_amount_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"latest_revenue_amount_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"latest_revenue_amount_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.over_under_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"over_under_project_currency\": {\"id\": [-100, 500], \"operator\": \"between\"}}, {\"over_under_project_currency\": {\"id\": [0], \"operator\": \"gt\"}}, {\"over_under_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.revenue_days_in_stage",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"revenue_days_in_stage\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"revenue_days_in_stage\": {\"id\": [1], \"operator\": \"gt\"}}, {\"revenue_days_in_stage\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.revenue_rom_amount_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"revenue_rom_amount_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"revenue_rom_amount_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"revenue_rom_amount_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_FINANCIALS_LIST_CHANGE_EVENTS",
+     "name": "List change events",
+     "param": "body.filters.revenue_unit_cost_project_currency",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[{\"revenue_unit_cost_project_currency\": {\"id\": [1, 2], \"operator\": \"between\"}}, {\"revenue_unit_cost_project_currency\": {\"id\": [1000], \"operator\": \"gt\"}}, {\"revenue_unit_cost_project_currency\": {\"id\": [\"\"], \"operator\": \"eq\"}}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "procore_project_documents",
+   "tools": 3,
+   "findings": 3,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PROCORE_PROJECT_DOCUMENTS_BULK_UPDATE_DOCUMENT_UPLOADS",
+     "name": "Bulk update document uploads",
+     "param": "body.update_params[].integrations.bim_processing.bim_file_extraction_id",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "12345"
+     ],
+     "fixed": [
+      "12345"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null
+    },
+    {
+     "tool": "PROCORE_PROJECT_DOCUMENTS_DOWNLOAD_RFIS_LIST",
+     "name": "Download rfis list",
+     "param": "table_configuration_for_export",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "{\"columnState\": [{\"field\": \"position\", \"hidden\": false}, {\"field\": \"subject\", \"hidden\": false}, {\"field\": \"status\", \"hidden\": false}, {\"field\": \"assignees\", \"hidden\": false}, {\"field\": \"due_date\", \"hidden\": false}, {\"field\": \"initiated_at\", \"hidden\": false}, {\"field\": \"priority\", \"hidden\": false}, {\"field\": \"responsible_contractor_id\", \"hidden\": true}, {\"field\": \"ball_in_courts\", \"hidden\": false}, {\"field\": \"location_id\", \"hidden\": true}, {\"field\": \"private\", \"hidden\": true}]}"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type string",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Table configuration for the export that controls which columns are visible and their order in the generated PDF or CSV.\n\nWhen provided, the export will respect both the column visibility settings and the column order from the frontend table configuration.\nColumns marked as `hidden: true` will be excluded from the export, and visible columns will appear in the same order \nas specified in the columnState array.\n\nIf this parameter is not provided, the export will use default column visibility and order based on configurable field sets.\n"
+    },
+    {
+     "tool": "PROCORE_PROJECT_DOCUMENTS_DOWNLOAD_RFIS_LIST_V1_0",
+     "name": "Download rfis list v1 0",
+     "param": "table_configuration_for_export",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "{\"columnState\": [{\"field\": \"position\", \"hidden\": false}, {\"field\": \"subject\", \"hidden\": false}, {\"field\": \"status\", \"hidden\": false}, {\"field\": \"assignees\", \"hidden\": false}, {\"field\": \"due_date\", \"hidden\": false}, {\"field\": \"initiated_at\", \"hidden\": false}, {\"field\": \"priority\", \"hidden\": false}, {\"field\": \"responsible_contractor_id\", \"hidden\": true}, {\"field\": \"ball_in_courts\", \"hidden\": false}, {\"field\": \"location_id\", \"hidden\": true}, {\"field\": \"private\", \"hidden\": true}]}"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type string",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Table configuration for the export that controls which columns are visible and their order in the generated PDF or CSV.\n\nWhen provided, the export will respect both the column visibility settings and the column order from the frontend table configuration.\nColumns marked as `hidden: true` will be excluded from the export, and visible columns will appear in the same order \nas specified in the columnState array.\n\nIf this parameter is not provided, the export will use default column visibility and order based on configurable field sets.\n"
+    }
+   ]
+  },
+  {
+   "slug": "asana",
+   "tools": 2,
+   "findings": 2,
+   "live": 1,
+   "items": [
+    {
+     "tool": "ASANA_UPDATE_ENUM_OPTION",
+     "name": "Update enum option",
+     "param": "data.color",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261116_01",
+     "examples": [
+      "blue"
+     ],
+     "fixed": [
+      "dark-blue"
+     ],
+     "fix": "Use \"dark-blue\" or \"light-blue\"",
+     "accepts": [
+      "dark-pink",
+      "dark-green",
+      "dark-blue",
+      "dark-red",
+      "dark-teal",
+      "dark-brown",
+      "dark-orange",
+      "dark-purple",
+      "dark-warm-gray",
+      "light-pink",
+      "light-green",
+      "light-blue",
+      "light-red",
+      "light-teal",
+      "light-brown",
+      "light-orange",
+      "light-purple",
+      "light-warm-gray"
+     ],
+     "accepts_total": 18,
+     "accepts_truncated": false,
+     "description": "The color of the enum option.",
+     "live": {
+      "version": "20261116_01",
+      "still_broken": true
+     }
+    },
+    {
+     "tool": "ASANA_DUPLICATE_PORTFOLIO",
+     "name": "Duplicate portfolio",
+     "param": "data.include",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261116_01",
+     "examples": [
+      "[\"description,members,permissions,templates,rules,child_projects,child_portfolios\"]"
+     ],
+     "fixed": [
+      "description,members,permissions,templates,rules,child_projects,child_portfolios"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "bexio",
+   "tools": 2,
+   "findings": 2,
+   "live": 0,
+   "items": [
+    {
+     "tool": "BEXIO_LIST_BILLS",
+     "name": "List bills",
+     "param": "order",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "[\"asc\", \"desc\"]"
+     ],
+     "fixed": [
+      "asc,desc"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "sorting order"
+    },
+    {
+     "tool": "BEXIO_LIST_FILES",
+     "name": "List files",
+     "param": "order_by",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261118_00",
+     "examples": [
+      "id_asc"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: id, created_at, source_id, uuid, name ...",
+     "accepts": [
+      "id",
+      "created_at",
+      "source_id",
+      "uuid",
+      "name",
+      "size_in_bytes"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Defines the order of the results. Multiple sort parameters can be combined by using a comma separator. `_asc` and `_desc` can be appended to any parameter to either sort ascending (default) or descending."
+    }
+   ]
+  },
+  {
+   "slug": "paypal",
+   "tools": 2,
+   "findings": 2,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PAYPAL_CREATE_WEB_PROFILE",
+     "name": "Create web profile",
+     "param": "id",
+     "rule": "example_out_of_range",
+     "rule_label": "Example is outside the minimum/maximum or length limits",
+     "version": "20261113_00",
+     "examples": [
+      "XP-123456789012345"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Example is outside the minimum/maximum or length limits",
+     "accepts": null,
+     "accepts_total": null,
+     "description": "The ID of the web experience profile. If not provided, PayPal generates an ID."
+    },
+    {
+     "tool": "PAYPAL_LIST_WEB_PROFILES",
+     "name": "List web profiles",
+     "param": "page_size",
+     "rule": "example_out_of_range",
+     "rule_label": "Example is outside the minimum/maximum or length limits",
+     "version": "20261113_00",
+     "examples": [
+      "25"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Example is outside the minimum/maximum or length limits",
+     "accepts": null,
+     "accepts_total": null,
+     "description": "The number of items to return in the response. Defaults to 25. Maximum is 20."
+    }
+   ]
+  },
+  {
+   "slug": "procore_field_operations",
+   "tools": 2,
+   "findings": 2,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PROCORE_FIELD_OPERATIONS_LIST_TIMECARD_DATA",
+     "name": "List timecard data",
+     "param": "filters_custom_fields",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "{\"123\": \"Value A\"}"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type string",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Returns timecard entries whose custom field values match the supplied JSON object. Keys are custom field definition identifiers as a plain numeric string (for example `\"123\"`); the `custom_field_` prefix is used only in serialized response payloads, not here. Matching is data-type aware: `decimal` fields are compared as numbers (so `\"2\"` matches a stored `2.0`); `string` and `rich_text` fields match on a case-insensitive substring (so `\"match\"` matches a stored `\"match-me\"`); all other data types (`lov_entry`, `lov_entries`, `boolean`, `datetime`, etc.) match on exact value. Applied to both the party-selection and row-selection paths, so pagination and the `Total` response header reflect the filtered result set."
+    },
+    {
+     "tool": "PROCORE_FIELD_OPERATIONS_UPDATE_TIMECARD_TIME_TYPE",
+     "name": "Update timecard time type",
+     "param": "body.timecard_time_type.pay_rate",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "1.5"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "supabase",
+   "tools": 2,
+   "findings": 2,
+   "live": 0,
+   "items": [
+    {
+     "tool": "SUPABASE_CREATE_SSO_PROVIDER",
+     "name": "Create sso provider",
+     "param": "attribute__mapping__keys",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261124_00",
+     "examples": [
+      "'''{\"email\": {\"names\": [\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\", \"mail\"]}, \"full_name\": {\"name\": \"displayName\"}, \"roles\": {\"name\": \"groups\", \"array\": true, \"default\": [\"user\"]}}'''"
+     ],
+     "fixed": [
+      "{\"email\": {\"names\": [\"http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress\", \"mail\"]}, \"full_name\": {\"name\": \"displayName\"}, \"roles\": {\"name\": \"groups\", \"array\": true, \"default\": [\"user\"]}}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Maps SAML assertion attributes to custom Supabase JWT claims. Keys are JWT claim names; values specify SAML attribute extraction rules (e.g., `name`, `names`, `default`, `array`)."
+    },
+    {
+     "tool": "SUPABASE_UPDATE_SSO_PROVIDER",
+     "name": "Update sso provider",
+     "param": "attribute__mapping__keys",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261124_00",
+     "examples": [
+      "{'email': {'name': 'mail'}, 'full_name': {'names': ['firstName', 'lastName']}}",
+      "{'custom_roles': {'names': ['userRole', 'departmentRole'], 'default': 'viewer'}}"
+     ],
+     "fixed": [
+      "{\"email\": {\"name\": \"mail\"}, \"full_name\": {\"names\": [\"firstName\", \"lastName\"]}}",
+      "{\"custom_roles\": {\"names\": [\"userRole\", \"departmentRole\"], \"default\": \"viewer\"}}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Defines mapping of SAML assertion attributes to Supabase user attributes (e.g., 'email', 'full_name'). Values specify IdP attribute mapping using 'name', 'names' (for concatenation), or 'default'."
+    }
+   ]
+  },
+  {
+   "slug": "zoho_projects",
+   "tools": 2,
+   "findings": 2,
+   "live": 0,
+   "items": [
+    {
+     "tool": "ZOHO_PROJECTS_ADD_CURRENCY",
+     "name": "Add currency",
+     "param": "format",
+     "rule": "description_vs_enum",
+     "rule_label": "The description lists values the allowed list rejects",
+     "version": "00000000_00",
+     "examples": [
+      "##0, ###"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the description list the enum values, or widen the enum",
+     "accepts": [
+      "###,##0",
+      "###.##0",
+      "### ##0",
+      "#,##,##0",
+      "###,##0.00",
+      "###.##0,00",
+      "### ##0,00",
+      "#,##,##0.00",
+      "###,##0.000",
+      "###.##0,000",
+      "### ##0,000",
+      "#,##,##0.000"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Enter the display format for the currency amount. Accepted values: No decimals: ###,##0, ###.##0, ### ##0, or #,##,##0 2 decimals: ###,##0.00, ###.##0,00, ### ##0,00, or #,##,##0.00 3 decimals: ###,##0.000, ###.##0,000, ### ##0,000, or #,##,##0.000"
+    },
+    {
+     "tool": "ZOHO_PROJECTS_UPDATE_CURRENCY",
+     "name": "Update currency",
+     "param": "format",
+     "rule": "description_vs_enum",
+     "rule_label": "The description lists values the allowed list rejects",
+     "version": "00000000_00",
+     "examples": [
+      "##0, ###"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the description list the enum values, or widen the enum",
+     "accepts": [
+      "###,##0",
+      "###.##0",
+      "### ##0",
+      "#,##,##0",
+      "###,##0.00",
+      "###.##0,00",
+      "### ##0,00",
+      "#,##,##0.00",
+      "###,##0.000",
+      "###.##0,000",
+      "### ##0,000",
+      "#,##,##0.000"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Enter the display format for the currency amount. Accepted values: No decimals: ###,##0, ###.##0, ### ##0, or #,##,##0 2 decimals: ###,##0.00, ###.##0,00, ### ##0,00, or #,##,##0.00 3 decimals: ###,##0.000, ###.##0,000, ### ##0,000, or #,##,##0.000"
+    }
+   ]
+  },
+  {
+   "slug": "affinda",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "AFFINDA_CREATE_DATA_FIELD_FOR_COLLECTION",
+     "name": "Create data field for collection",
+     "param": "dataPoint.type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "email"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: text, integer, float, decimal, date ...",
+     "accepts": [
+      "text",
+      "integer",
+      "float",
+      "decimal",
+      "date",
+      "datetime",
+      "daterange",
+      "boolean",
+      "enum",
+      "location",
+      "phonenumber",
+      "json"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true
+    }
+   ]
+  },
+  {
+   "slug": "ai_ml_api",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "AI_ML_API_CREATE_ASSISTANT",
+     "name": "Create assistant",
+     "param": "model",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "gpt-4o"
+     ],
+     "fixed": [
+      "openai/gpt-4o"
+     ],
+     "fix": "Use \"openai/gpt-4o\"",
+     "accepts": [
+      "openai/gpt-4o",
+      "gpt-4o-2024-08-06",
+      "gpt-4o-2024-05-13",
+      "gpt-4o-mini",
+      "gpt-4o-mini-2024-07-18",
+      "gpt-4-turbo",
+      "gpt-4-turbo-2024-04-09",
+      "gpt-4",
+      "gpt-4-0125-preview",
+      "gpt-4-1106-preview",
+      "gpt-3.5-turbo",
+      "gpt-3.5-turbo-0125"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "ID of the model to use for the assistant. Choose from available OpenAI-compatible models."
+    }
+   ]
+  },
+  {
+   "slug": "algolia",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "ALGOLIA_LIST_SOURCES",
+     "name": "List sources",
+     "param": "region",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[\"us\", \"eu\", \"de\"]"
+     ],
+     "fixed": [
+      "us,eu,de"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Algolia ingestion API region. Valid values: 'us', 'eu', 'de'."
+    }
+   ]
+  },
+  {
+   "slug": "bitbucket",
+   "tools": 1,
+   "findings": 1,
+   "live": 1,
+   "items": [
+    {
+     "tool": "BITBUCKET_CREATE_PULL_REQUEST",
+     "name": "Create pull request",
+     "param": "reviewers[].uuid",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "20261125_00",
+     "examples": [
+      "{123e4567-e89b-12d3-a456-426614174000}"
+     ],
+     "fixed": [
+      "123e4567-e89b-12d3-a456-426614174000"
+     ],
+     "fix": "Pattern expects a bare UUID (8-4-4-4-12 hex digits, no braces): drop the braces",
+     "accepts": [
+      "pattern ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+     ],
+     "accepts_total": null,
+     "description": "UUID of the Bitbucket user to be a reviewer.",
+     "live": {
+      "version": "20261125_00",
+      "still_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "breezy_hr",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "BREEZY_HR_UPDATE_POSITION",
+     "name": "Update position",
+     "param": "education",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "bachelor-degree"
+     ],
+     "fixed": [
+      "bachelors-degree"
+     ],
+     "fix": "Use \"bachelors-degree\"",
+     "accepts": [
+      "unspecified",
+      "high-school",
+      "certification",
+      "vocational",
+      "associate-degree",
+      "bachelors-degree",
+      "masters-degree",
+      "doctorate",
+      "professional",
+      "some-college",
+      "vocational-diploma",
+      "vocational-degree"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Enumeration of education levels for positions."
+    }
+   ]
+  },
+  {
+   "slug": "cal",
+   "tools": 1,
+   "findings": 6,
+   "live": 0,
+   "items": [
+    {
+     "tool": "CAL_CREATE_TEAM_EVENT_TYPE",
+     "name": "Create team event type",
+     "param": "bookingLimitsCount",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261111_00",
+     "examples": [
+      "{'count': 10, 'period': 'day'}"
+     ],
+     "fixed": [
+      "{\"count\": 10, \"period\": \"day\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Limits on booking frequency. Ex: `{'count': 10, 'period': 'day'}`."
+    },
+    {
+     "tool": "CAL_CREATE_TEAM_EVENT_TYPE",
+     "name": "Create team event type",
+     "param": "bookingLimitsDuration",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261111_00",
+     "examples": [
+      "{'duration': 120, 'period': 'week'}"
+     ],
+     "fixed": [
+      "{\"duration\": 120, \"period\": \"week\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Limits on total booking duration per period. Ex: `{'duration': 120, 'period': 'week'}`."
+    },
+    {
+     "tool": "CAL_CREATE_TEAM_EVENT_TYPE",
+     "name": "Create team event type",
+     "param": "bookingWindow",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261111_00",
+     "examples": [
+      "{'start': 0, 'end': 30, 'unit': 'days'}"
+     ],
+     "fixed": [
+      "{\"start\": 0, \"end\": 30, \"unit\": \"days\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Future booking window. Ex: `{'start': 0, 'end': 30, 'unit': 'days'}`."
+    },
+    {
+     "tool": "CAL_CREATE_TEAM_EVENT_TYPE",
+     "name": "Create team event type",
+     "param": "confirmationPolicy",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261111_00",
+     "examples": [
+      "{'type': 'MANUAL', 'message': 'Your booking requires manual approval.'}"
+     ],
+     "fixed": [
+      "{\"type\": \"MANUAL\", \"message\": \"Your booking requires manual approval.\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Booking confirmation policy. Ex: `{'type': 'MANUAL', 'message': 'Your booking requires manual approval.'}`."
+    },
+    {
+     "tool": "CAL_CREATE_TEAM_EVENT_TYPE",
+     "name": "Create team event type",
+     "param": "recurrence",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261111_00",
+     "examples": [
+      "{'frequency': 'weekly', 'interval': 1, 'byDay': ['MO', 'WE', 'FR']}"
+     ],
+     "fixed": [
+      "{\"frequency\": \"weekly\", \"interval\": 1, \"byDay\": [\"MO\", \"WE\", \"FR\"]}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Recurrence rules for the event. Ex: `{'frequency': 'weekly', 'interval': 1, 'count': 10}`."
+    },
+    {
+     "tool": "CAL_CREATE_TEAM_EVENT_TYPE",
+     "name": "Create team event type",
+     "param": "seats",
+     "rule": "example_not_json",
+     "rule_label": "Object/list example is not valid JSON (for example Python quotes)",
+     "version": "20261111_00",
+     "examples": [
+      "{'perSlot': 10, 'attendeeNoun': 'participant', 'showAttendees': True}"
+     ],
+     "fixed": [
+      "{\"perSlot\": 10, \"attendeeNoun\": \"participant\", \"showAttendees\": true}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Seat-based availability for multiple attendees per slot. Ex: `{'perSlot': 10, 'attendeeNoun': 'participant', 'showAttendees': True}`."
+    }
+   ]
+  },
+  {
+   "slug": "confluence",
+   "tools": 1,
+   "findings": 1,
+   "live": 1,
+   "items": [
+    {
+     "tool": "CONFLUENCE_UPDATE_SPACE_PROPERTY",
+     "name": "Update space property",
+     "param": "propertyId",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "20261120_00",
+     "examples": [
+      "automation_basic_1765888206"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Pattern expects digits only (a numeric id, not a key name)",
+     "accepts": [
+      "pattern ^\\d+$"
+     ],
+     "accepts_total": null,
+     "description": "The ID of the space property to update. Numeric property id as a string (the v2 path segment is numeric; a key string is rejected).",
+     "live": {
+      "version": "20261120_00",
+      "still_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "constant_contact",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "CONSTANT_CONTACT_LIST_EVENT_TRACK_REGISTRATIONS",
+     "name": "List event track registrations",
+     "param": "sort_by",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261123_00",
+     "examples": [
+      "registration_time"
+     ],
+     "fixed": [
+      "registration_status"
+     ],
+     "fix": "Use \"registration_status\"",
+     "accepts": [
+      "first_name",
+      "last_name",
+      "email_address",
+      "registration_status",
+      "payment_status",
+      "tickets",
+      "total"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Sort by field options for registration results."
+    }
+   ]
+  },
+  {
+   "slug": "deployhq",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "DEPLOYHQ_PATCH_PROJECTS_PROJECT_ID_COMMANDS_ID",
+     "name": "Patch projects project id commands id",
+     "param": "command.timeout",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261123_00",
+     "examples": [
+      "600"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: 300, 1800, 3600, 5400",
+     "accepts": [
+      "300",
+      "1800",
+      "3600",
+      "5400"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    }
+   ]
+  },
+  {
+   "slug": "disqus",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "DISQUS_LIST_USERS_WHO_VOTED_ON_THREAD",
+     "name": "List users who voted on thread",
+     "param": "vote",
+     "rule": "default_not_in_enum",
+     "rule_label": "Default value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "1"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Set the default to one of the allowed values",
+     "accepts": [
+      "-1",
+      "0",
+      "1"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Choices: -1, 0, 1"
+    }
+   ]
+  },
+  {
+   "slug": "elevenlabs",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "ELEVENLABS_CREATE_A_PREVIOUSLY_GENERATED_VOICE",
+     "name": "Create a previously generated voice",
+     "param": "labels",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261124_00",
+     "examples": [
+      "'''{\"accent\": \"british\", \"style\": \"narration\"}'''"
+     ],
+     "fixed": [
+      "{\"accent\": \"british\", \"style\": \"narration\"}"
+     ],
+     "fix": "Write it as JSON (double quotes, true/false)",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Key-value metadata to associate with the voice."
+    }
+   ]
+  },
+  {
+   "slug": "encodian",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "ENCODIAN_GET_DYNAMIC_SCHEMA_CREATE_BARCODE",
+     "name": "Get dynamic schema create barcode",
+     "param": "barcodeType",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "QRCode"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: AustraliaPost, Aztec, Codabar, CodablockF, Code11 ...",
+     "accepts": [
+      "AustraliaPost",
+      "Aztec",
+      "Codabar",
+      "CodablockF",
+      "Code11",
+      "Code39Standard",
+      "Code39Extended",
+      "Code128",
+      "Code16K",
+      "DatabarExpanded",
+      "DatabarExpandedStacked",
+      "DatabarLimited"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Supported barcode types for schema retrieval."
+    }
+   ]
+  },
+  {
+   "slug": "epic_games",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "EPIC_GAMES_PUT_OBJECT_EVENT_EXPERIMENTAL",
+     "name": "Put object event experimental",
+     "param": "headers",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[{\"Content-Type\": \"application/json\"}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Optional HTTP headers for the request. If not provided, will use metadata headers or empty headers."
+    }
+   ]
+  },
+  {
+   "slug": "follow_up_boss",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "FOLLOW_UP_BOSS_LIST_STAGES",
+     "name": "List stages",
+     "param": "sort",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "stage_name"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: orderWeight, id, name",
+     "accepts": [
+      "orderWeight",
+      "id",
+      "name"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Sort options for listing stages."
+    }
+   ]
+  },
+  {
+   "slug": "gift_up",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "GIFT_UP_UPDATE_GIFT_CARD_SETTINGS",
+     "name": "Update gift card settings",
+     "param": "operations[].op",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "REPLACE"
+     ],
+     "fixed": [
+      "replace"
+     ],
+     "fix": "Use \"replace\"",
+     "accepts": [
+      "replace",
+      "add",
+      "remove"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    }
+   ]
+  },
+  {
+   "slug": "github",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "GITHUB_ORGS_CREATE_ARTIFACT_STORAGE_RECORD",
+     "name": "Orgs create artifact storage record",
+     "param": "digest",
+     "rule": "example_out_of_range",
+     "rule_label": "Example is outside the minimum/maximum or length limits",
+     "version": "20261203_01",
+     "examples": [
+      "sha256:0ecbaa601dba202129058746c7d8e3f282d0efb5fff0..."
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Example is outside the minimum/maximum or length limits",
+     "accepts": null,
+     "accepts_total": null,
+     "description": "The digest of the artifact (algorithm:hex-encoded-digest)."
+    }
+   ]
+  },
+  {
+   "slug": "gmail",
+   "tools": 1,
+   "findings": 2,
+   "live": 2,
+   "items": [
+    {
+     "tool": "GMAIL_CREATE_LABEL",
+     "name": "Create label",
+     "param": "background_color",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261125_00",
+     "examples": [
+      "YELLOW",
+      "RED",
+      "BLUE",
+      "GREEN",
+      "ROYAL_BLUE",
+      "CARIBBEAN_GREEN"
+     ],
+     "fixed": [
+      "#fad165",
+      "#fb4c2f",
+      "#4a86e8",
+      "#16a766",
+      "#285bac",
+      "#2da2bb"
+     ],
+     "fix": "Add the names to the enum if the server maps them, or switch the examples to palette hex values",
+     "accepts": [
+      "#000000",
+      "#434343",
+      "#666666",
+      "#999999",
+      "#cccccc",
+      "#efefef",
+      "#f3f3f3",
+      "#ffffff",
+      "#fb4c2f",
+      "#ffad47",
+      "#fad165",
+      "#16a766",
+      "#43d692",
+      "#4a86e8",
+      "#a479e2",
+      "#f691b3",
+      "#f6c5be",
+      "#ffe6c7",
+      "#fef1d1",
+      "#b9e4d0",
+      "#c6f3de",
+      "#c9daf8",
+      "#e4d7f5",
+      "#fcdee8",
+      "#efa093",
+      "#ffd6a2",
+      "#fce8b3",
+      "#89d3b2",
+      "#a0eac9",
+      "#a4c2f4",
+      "#d0bcf1",
+      "#fbc8d9",
+      "#e66550",
+      "#ffbc6b",
+      "#fcda83",
+      "#44b984",
+      "#68dfa9",
+      "#6d9eeb",
+      "#b694e8",
+      "#f7a7c0",
+      "#cc3a21",
+      "#eaa041",
+      "#f2c960",
+      "#149e60",
+      "#3dc789",
+      "#3c78d8",
+      "#8e63ce",
+      "#e07798",
+      "#ac2b16",
+      "#cf8933",
+      "#d5ae49",
+      "#0b804b",
+      "#2a9c68",
+      "#285bac",
+      "#653e9b",
+      "#b65775",
+      "#464646",
+      "#e7e7e7",
+      "#0d3472",
+      "#b6cff5",
+      "#0d3b44",
+      "#98d7e4",
+      "#3d188e",
+      "#e3d7ff",
+      "#711a36",
+      "#fbd3e0",
+      "#8a1c0a",
+      "#f2b2a8",
+      "#7a2e0b",
+      "#ffc8af",
+      "#7a4706",
+      "#ffdeb5",
+      "#594c05",
+      "#fbe983",
+      "#684e07",
+      "#fdedc1",
+      "#0b4f30",
+      "#b3efd3",
+      "#04502e",
+      "#a2dcc1",
+      "#c2c2c2",
+      "#4986e7",
+      "#2da2bb",
+      "#b99aff",
+      "#994a64",
+      "#f691b2",
+      "#ff7537",
+      "#ffad46",
+      "#662e37",
+      "#cca6ac",
+      "#094228",
+      "#42d692",
+      "#076239",
+      "#16a765",
+      "#1a764d",
+      "#1c4587",
+      "#41236d",
+      "#822111",
+      "#83334c",
+      "#a46a21",
+      "#aa8831",
+      "#ebdbde"
+     ],
+     "accepts_total": 102,
+     "accepts_truncated": false,
+     "description": "Background color for the label. Gmail only accepts colors from a predefined palette of 102 specific hex values. Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color. Provide either a common color name, a Gmail palette color name (e.g., 'ROYAL_BLUE', 'CARIBBEAN_GREEN'), or exact hex value (e.g., '#4a86e8', '#43d692'). If only background_color is provided without text_color, a complementary text color (white or black) will be auto-selected for optimal contrast. Full palette: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels#Color Must be supplied together with text_color — providing only one will cause a 400 error. The auto-selected complementary color behavior does not apply; both colors are required.",
+     "caveat": {
+      "quote": "Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color.",
+      "text": "The description says these names are mapped on the server, so a direct call may work. The enum still rejects them, so any client that validates arguments against the schema (for example strict function calling) blocks the call first."
+     },
+     "live": {
+      "version": "20261125_00",
+      "still_broken": true
+     }
+    },
+    {
+     "tool": "GMAIL_CREATE_LABEL",
+     "name": "Create label",
+     "param": "text_color",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261125_00",
+     "examples": [
+      "BLACK",
+      "WHITE",
+      "YELLOW",
+      "RED",
+      "BLUE",
+      "GREEN",
+      "ROYAL_BLUE"
+     ],
+     "fixed": [
+      "#000000",
+      "#ffffff",
+      "#fad165",
+      "#fb4c2f",
+      "#4a86e8",
+      "#16a766",
+      "#285bac"
+     ],
+     "fix": "Add the names to the enum if the server maps them, or switch the examples to palette hex values",
+     "accepts": [
+      "#000000",
+      "#434343",
+      "#666666",
+      "#999999",
+      "#cccccc",
+      "#efefef",
+      "#f3f3f3",
+      "#ffffff",
+      "#fb4c2f",
+      "#ffad47",
+      "#fad165",
+      "#16a766",
+      "#43d692",
+      "#4a86e8",
+      "#a479e2",
+      "#f691b3",
+      "#f6c5be",
+      "#ffe6c7",
+      "#fef1d1",
+      "#b9e4d0",
+      "#c6f3de",
+      "#c9daf8",
+      "#e4d7f5",
+      "#fcdee8",
+      "#efa093",
+      "#ffd6a2",
+      "#fce8b3",
+      "#89d3b2",
+      "#a0eac9",
+      "#a4c2f4",
+      "#d0bcf1",
+      "#fbc8d9",
+      "#e66550",
+      "#ffbc6b",
+      "#fcda83",
+      "#44b984",
+      "#68dfa9",
+      "#6d9eeb",
+      "#b694e8",
+      "#f7a7c0",
+      "#cc3a21",
+      "#eaa041",
+      "#f2c960",
+      "#149e60",
+      "#3dc789",
+      "#3c78d8",
+      "#8e63ce",
+      "#e07798",
+      "#ac2b16",
+      "#cf8933",
+      "#d5ae49",
+      "#0b804b",
+      "#2a9c68",
+      "#285bac",
+      "#653e9b",
+      "#b65775",
+      "#464646",
+      "#e7e7e7",
+      "#0d3472",
+      "#b6cff5",
+      "#0d3b44",
+      "#98d7e4",
+      "#3d188e",
+      "#e3d7ff",
+      "#711a36",
+      "#fbd3e0",
+      "#8a1c0a",
+      "#f2b2a8",
+      "#7a2e0b",
+      "#ffc8af",
+      "#7a4706",
+      "#ffdeb5",
+      "#594c05",
+      "#fbe983",
+      "#684e07",
+      "#fdedc1",
+      "#0b4f30",
+      "#b3efd3",
+      "#04502e",
+      "#a2dcc1",
+      "#c2c2c2",
+      "#4986e7",
+      "#2da2bb",
+      "#b99aff",
+      "#994a64",
+      "#f691b2",
+      "#ff7537",
+      "#ffad46",
+      "#662e37",
+      "#cca6ac",
+      "#094228",
+      "#42d692",
+      "#076239",
+      "#16a765",
+      "#1a764d",
+      "#1c4587",
+      "#41236d",
+      "#822111",
+      "#83334c",
+      "#a46a21",
+      "#aa8831",
+      "#ebdbde"
+     ],
+     "accepts_total": 102,
+     "accepts_truncated": false,
+     "description": "Text color for the label. Gmail only accepts colors from a predefined palette of 102 specific hex values. Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color. Provide either a common color name, a Gmail palette color name (e.g., 'BLACK', 'ROYAL_BLUE'), or exact hex value (e.g., '#000000', '#4a86e8'). If only text_color is provided without background_color, a complementary background color (white or black) will be auto-selected for optimal contrast. Full palette: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels#Color Must be supplied together with background_color — providing only one will cause a 400 error. The auto-selected complementary color behavior does not apply; both colors are required.",
+     "caveat": {
+      "quote": "Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color.",
+      "text": "The description says these names are mapped on the server, so a direct call may work. The enum still rejects them, so any client that validates arguments against the schema (for example strict function calling) blocks the call first."
+     },
+     "live": {
+      "version": "20261125_00",
+      "still_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "googlesuper",
+   "tools": 1,
+   "findings": 2,
+   "live": 0,
+   "items": [
+    {
+     "tool": "GOOGLESUPER_CREATE_LABEL",
+     "name": "Create label",
+     "param": "background_color",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261204_00",
+     "examples": [
+      "YELLOW",
+      "RED",
+      "BLUE",
+      "GREEN",
+      "ROYAL_BLUE",
+      "CARIBBEAN_GREEN"
+     ],
+     "fixed": [
+      "#fad165",
+      "#fb4c2f",
+      "#4a86e8",
+      "#16a766",
+      "#285bac",
+      "#2da2bb"
+     ],
+     "fix": "Add the names to the enum if the server maps them, or switch the examples to palette hex values",
+     "accepts": [
+      "#000000",
+      "#434343",
+      "#666666",
+      "#999999",
+      "#cccccc",
+      "#efefef",
+      "#f3f3f3",
+      "#ffffff",
+      "#fb4c2f",
+      "#ffad47",
+      "#fad165",
+      "#16a766",
+      "#43d692",
+      "#4a86e8",
+      "#a479e2",
+      "#f691b3",
+      "#f6c5be",
+      "#ffe6c7",
+      "#fef1d1",
+      "#b9e4d0",
+      "#c6f3de",
+      "#c9daf8",
+      "#e4d7f5",
+      "#fcdee8",
+      "#efa093",
+      "#ffd6a2",
+      "#fce8b3",
+      "#89d3b2",
+      "#a0eac9",
+      "#a4c2f4",
+      "#d0bcf1",
+      "#fbc8d9",
+      "#e66550",
+      "#ffbc6b",
+      "#fcda83",
+      "#44b984",
+      "#68dfa9",
+      "#6d9eeb",
+      "#b694e8",
+      "#f7a7c0",
+      "#cc3a21",
+      "#eaa041",
+      "#f2c960",
+      "#149e60",
+      "#3dc789",
+      "#3c78d8",
+      "#8e63ce",
+      "#e07798",
+      "#ac2b16",
+      "#cf8933",
+      "#d5ae49",
+      "#0b804b",
+      "#2a9c68",
+      "#285bac",
+      "#653e9b",
+      "#b65775",
+      "#464646",
+      "#e7e7e7",
+      "#0d3472",
+      "#b6cff5",
+      "#0d3b44",
+      "#98d7e4",
+      "#3d188e",
+      "#e3d7ff",
+      "#711a36",
+      "#fbd3e0",
+      "#8a1c0a",
+      "#f2b2a8",
+      "#7a2e0b",
+      "#ffc8af",
+      "#7a4706",
+      "#ffdeb5",
+      "#594c05",
+      "#fbe983",
+      "#684e07",
+      "#fdedc1",
+      "#0b4f30",
+      "#b3efd3",
+      "#04502e",
+      "#a2dcc1",
+      "#c2c2c2",
+      "#4986e7",
+      "#2da2bb",
+      "#b99aff",
+      "#994a64",
+      "#f691b2",
+      "#ff7537",
+      "#ffad46",
+      "#662e37",
+      "#cca6ac",
+      "#094228",
+      "#42d692",
+      "#076239",
+      "#16a765",
+      "#1a764d",
+      "#1c4587",
+      "#41236d",
+      "#822111",
+      "#83334c",
+      "#a46a21",
+      "#aa8831",
+      "#ebdbde"
+     ],
+     "accepts_total": 102,
+     "accepts_truncated": false,
+     "description": "Background color for the label. Gmail only accepts colors from a predefined palette of 102 specific hex values. Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color. Provide either a common color name, a Gmail palette color name (e.g., 'ROYAL_BLUE', 'CARIBBEAN_GREEN'), or exact hex value (e.g., '#4a86e8', '#43d692'). If only background_color is provided without text_color, a complementary text color (white or black) will be auto-selected for optimal contrast. Full palette: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels#Color Must be supplied together with text_color — providing only one will cause a 400 error. The auto-selected complementary color behavior does not apply; both colors are required.",
+     "caveat": {
+      "quote": "Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color.",
+      "text": "The description says these names are mapped on the server, so a direct call may work. The enum still rejects them, so any client that validates arguments against the schema (for example strict function calling) blocks the call first."
+     }
+    },
+    {
+     "tool": "GOOGLESUPER_CREATE_LABEL",
+     "name": "Create label",
+     "param": "text_color",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261204_00",
+     "examples": [
+      "BLACK",
+      "WHITE",
+      "YELLOW",
+      "RED",
+      "BLUE",
+      "GREEN",
+      "ROYAL_BLUE"
+     ],
+     "fixed": [
+      "#000000",
+      "#ffffff",
+      "#fad165",
+      "#fb4c2f",
+      "#4a86e8",
+      "#16a766",
+      "#285bac"
+     ],
+     "fix": "Add the names to the enum if the server maps them, or switch the examples to palette hex values",
+     "accepts": [
+      "#000000",
+      "#434343",
+      "#666666",
+      "#999999",
+      "#cccccc",
+      "#efefef",
+      "#f3f3f3",
+      "#ffffff",
+      "#fb4c2f",
+      "#ffad47",
+      "#fad165",
+      "#16a766",
+      "#43d692",
+      "#4a86e8",
+      "#a479e2",
+      "#f691b3",
+      "#f6c5be",
+      "#ffe6c7",
+      "#fef1d1",
+      "#b9e4d0",
+      "#c6f3de",
+      "#c9daf8",
+      "#e4d7f5",
+      "#fcdee8",
+      "#efa093",
+      "#ffd6a2",
+      "#fce8b3",
+      "#89d3b2",
+      "#a0eac9",
+      "#a4c2f4",
+      "#d0bcf1",
+      "#fbc8d9",
+      "#e66550",
+      "#ffbc6b",
+      "#fcda83",
+      "#44b984",
+      "#68dfa9",
+      "#6d9eeb",
+      "#b694e8",
+      "#f7a7c0",
+      "#cc3a21",
+      "#eaa041",
+      "#f2c960",
+      "#149e60",
+      "#3dc789",
+      "#3c78d8",
+      "#8e63ce",
+      "#e07798",
+      "#ac2b16",
+      "#cf8933",
+      "#d5ae49",
+      "#0b804b",
+      "#2a9c68",
+      "#285bac",
+      "#653e9b",
+      "#b65775",
+      "#464646",
+      "#e7e7e7",
+      "#0d3472",
+      "#b6cff5",
+      "#0d3b44",
+      "#98d7e4",
+      "#3d188e",
+      "#e3d7ff",
+      "#711a36",
+      "#fbd3e0",
+      "#8a1c0a",
+      "#f2b2a8",
+      "#7a2e0b",
+      "#ffc8af",
+      "#7a4706",
+      "#ffdeb5",
+      "#594c05",
+      "#fbe983",
+      "#684e07",
+      "#fdedc1",
+      "#0b4f30",
+      "#b3efd3",
+      "#04502e",
+      "#a2dcc1",
+      "#c2c2c2",
+      "#4986e7",
+      "#2da2bb",
+      "#b99aff",
+      "#994a64",
+      "#f691b2",
+      "#ff7537",
+      "#ffad46",
+      "#662e37",
+      "#cca6ac",
+      "#094228",
+      "#42d692",
+      "#076239",
+      "#16a765",
+      "#1a764d",
+      "#1c4587",
+      "#41236d",
+      "#822111",
+      "#83334c",
+      "#a46a21",
+      "#aa8831",
+      "#ebdbde"
+     ],
+     "accepts_total": 102,
+     "accepts_truncated": false,
+     "description": "Text color for the label. Gmail only accepts colors from a predefined palette of 102 specific hex values. Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color. Provide either a common color name, a Gmail palette color name (e.g., 'BLACK', 'ROYAL_BLUE'), or exact hex value (e.g., '#000000', '#4a86e8'). If only text_color is provided without background_color, a complementary background color (white or black) will be auto-selected for optimal contrast. Full palette: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.labels#Color Must be supplied together with background_color — providing only one will cause a 400 error. The auto-selected complementary color behavior does not apply; both colors are required.",
+     "caveat": {
+      "quote": "Common color names like 'YELLOW', 'RED', 'BLUE', 'GREEN', 'ORANGE', 'PURPLE', 'PINK' are automatically mapped to the closest Gmail palette color.",
+      "text": "The description says these names are mapped on the server, so a direct call may work. The enum still rejects them, so any client that validates arguments against the schema (for example strict function calling) blocks the call first."
+     }
+    }
+   ]
+  },
+  {
+   "slug": "gusto",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "GUSTO_UPDATE_SALARY_ESTIMATE",
+     "name": "Update salary estimate",
+     "param": "occupations[].experience_level",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "entry_level"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Use one of: novice, intermediate, average, skilled, expert",
+     "accepts": [
+      "novice",
+      "intermediate",
+      "average",
+      "skilled",
+      "expert"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false
+    }
+   ]
+  },
+  {
+   "slug": "handwrytten",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "HANDWRYTTEN_GET_RANDOM_CARDS",
+     "name": "Get random cards",
+     "param": "orientation",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "LANDSCAPE",
+      "PORTRAIT",
+      "FLAT"
+     ],
+     "fixed": [
+      null,
+      null,
+      null
+     ],
+     "fix": "Use one of: L, P, F",
+     "accepts": [
+      "L",
+      "P",
+      "F"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Orientation options for cards."
+    }
+   ]
+  },
+  {
+   "slug": "highlevel_location",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "HIGHLEVEL_LOCATION_OPPORTUNITIES_GET_LOST_REASON",
+     "name": "Opportunities get lost reason",
+     "param": "get_count",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261124_00",
+     "examples": [
+      "field"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type boolean",
+     "accepts": [
+      "a JSON boolean"
+     ],
+     "accepts_total": null,
+     "description": "get count"
+    }
+   ]
+  },
+  {
+   "slug": "launch_darkly",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "LAUNCH_DARKLY_CREATE_FLAG_IMPORT_CONFIGURATION",
+     "name": "Create flag import configuration",
+     "param": "integration_key",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "SPLIT",
+      "UNLEASH"
+     ],
+     "fixed": [
+      "split",
+      "unleash"
+     ],
+     "fix": "Use the allowed value shown next to each example",
+     "accepts": [
+      "split",
+      "unleash"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "The integration key identifying the feature management system from which the import occurs. Choose 'SPLIT' for Split.io or 'UNLEASH' for Unleash."
+    }
+   ]
+  },
+  {
+   "slug": "mailcoach",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "MAILCOACH_GET_ALL_CAMPAIGNS",
+     "name": "Get all campaigns",
+     "param": "sort",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "-sent"
+     ],
+     "fixed": [
+      "sent"
+     ],
+     "fix": "Use \"sent\"",
+     "accepts": [
+      "name",
+      "unique_open_count",
+      "unique_click_count",
+      "unsubscribe_rate",
+      "sent_to_number_of_subscribers",
+      "sent"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": false,
+     "description": "Sort field; prefix with '-' for descending. Allowed: name, unique_open_count, unique_click_count, unsubscribe_rate, sent_to_number_of_subscribers, sent."
+    }
+   ]
+  },
+  {
+   "slug": "microsoft_365",
+   "tools": 1,
+   "findings": 2,
+   "live": 2,
+   "items": [
+    {
+     "tool": "MICROSOFT_365_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261204_00",
+     "examples": [
+      "room",
+      "building",
+      "workspace"
+     ],
+     "fixed": [
+      "microsoft.graph.room",
+      "microsoft.graph.building",
+      "microsoft.graph.workspace"
+     ],
+     "fix": "Use the allowed value shown next to each example",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     }
+    },
+    {
+     "tool": "MICROSOFT_365_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "description_vs_enum",
+     "rule_label": "The description lists values the allowed list rejects",
+     "version": "20261204_00",
+     "examples": [
+      "room, workspace, room_list, building, floor, section, desk"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the description list the enum values, or widen the enum",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "neuronwriter",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "NEURONWRITER_IMPORT_CONTENT",
+     "name": "Import content",
+     "param": "extra_headers",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20260615_00",
+     "examples": [
+      "[\"X-Debug\", \"true\"]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Additional headers to merge into the request (for testing)."
+    }
+   ]
+  },
+  {
+   "slug": "outlook",
+   "tools": 1,
+   "findings": 2,
+   "live": 2,
+   "items": [
+    {
+     "tool": "OUTLOOK_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261204_00",
+     "examples": [
+      "room",
+      "building",
+      "workspace"
+     ],
+     "fixed": [
+      "microsoft.graph.room",
+      "microsoft.graph.building",
+      "microsoft.graph.workspace"
+     ],
+     "fix": "Use the allowed value shown next to each example",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     }
+    },
+    {
+     "tool": "OUTLOOK_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "description_vs_enum",
+     "rule_label": "The description lists values the allowed list rejects",
+     "version": "20261204_00",
+     "examples": [
+      "room, workspace, room_list, building, floor, section, desk"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the description list the enum values, or widen the enum",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "parseur",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PARSEUR_LIST_MAILBOXES2",
+     "name": "List mailboxes2",
+     "param": "ordering",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261101_00",
+     "examples": [
+      "NAME",
+      "DOCUMENT_COUNT_DESC"
+     ],
+     "fixed": [
+      "name",
+      "document_count"
+     ],
+     "fix": "Use the allowed value shown next to each example",
+     "accepts": [
+      "name",
+      "-name",
+      "document_count",
+      "-document_count",
+      "template_count",
+      "-template_count",
+      "PARSEDOK_count",
+      "-PARSEDOK_count",
+      "PARSEDKO_count",
+      "-PARSEDKO_count",
+      "QUOTAEXC_count",
+      "-QUOTAEXC_count"
+     ],
+     "accepts_total": null,
+     "accepts_truncated": true,
+     "description": "Ordering options for mailbox list."
+    }
+   ]
+  },
+  {
+   "slug": "procore_quality_safety",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PROCORE_QUALITY_SAFETY_CREATE_CHECKLIST_ITEM_RESPONSE",
+     "name": "Create checklist item response",
+     "param": "body.item_response.number_value",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261118_00",
+     "examples": [
+      "7.54"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type integer",
+     "accepts": [
+      "a JSON integer"
+     ],
+     "accepts_total": null
+    }
+   ]
+  },
+  {
+   "slug": "pushover",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "PUSHOVER_GET_RECEIPT_STATUS",
+     "name": "Get receipt status",
+     "param": "receipt",
+     "rule": "example_out_of_range",
+     "rule_label": "Example is outside the minimum/maximum or length limits",
+     "version": "20261101_00",
+     "examples": [
+      "abcdef1234567890abcdef123456789"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Example is outside the minimum/maximum or length limits",
+     "accepts": null,
+     "accepts_total": null,
+     "description": "30-character alphanumeric receipt returned when sending an emergency-priority message."
+    }
+   ]
+  },
+  {
+   "slug": "segment",
+   "tools": 1,
+   "findings": 6,
+   "live": 0,
+   "items": [
+    {
+     "tool": "SEGMENT_IDENTIFY",
+     "name": "Identify",
+     "param": "context",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[{\"ip\": \"8.8.8.8\", \"locale\": \"en-US\"}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Additional contextual information (e.g., ip, locale, device)."
+    },
+    {
+     "tool": "SEGMENT_IDENTIFY",
+     "name": "Identify",
+     "param": "integrations",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[{\"All\": true, \"Salesforce\": false}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Per-destination enable/disable controls (case-sensitive keys)."
+    },
+    {
+     "tool": "SEGMENT_IDENTIFY",
+     "name": "Identify",
+     "param": "messageId",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[\"abc123\"]"
+     ],
+     "fixed": [
+      "abc123"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Unique id for deduplication; Segment auto-generates one if omitted."
+    },
+    {
+     "tool": "SEGMENT_IDENTIFY",
+     "name": "Identify",
+     "param": "timestamp",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[\"2021-03-23T20:04:55.000Z\"]"
+     ],
+     "fixed": [
+      "2021-03-23T20:04:55.000Z"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "ISO-8601 timestamp when the identification occurred; if omitted, server time is used."
+    },
+    {
+     "tool": "SEGMENT_IDENTIFY",
+     "name": "Identify",
+     "param": "traits",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[{\"name\": \"Jane Doe\", \"plan\": \"Pro\", \"email\": \"user@example.com\"}]"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Give a value of type object",
+     "accepts": [
+      "a JSON object"
+     ],
+     "accepts_total": null,
+     "description": "Free-form dictionary of user traits (e.g., email, name, plan)."
+    },
+    {
+     "tool": "SEGMENT_IDENTIFY",
+     "name": "Identify",
+     "param": "writeKey",
+     "rule": "example_wrong_type",
+     "rule_label": "Example has the wrong type (for example a number given as text)",
+     "version": "20261101_00",
+     "examples": [
+      "[\"wk_abcd1234\"]"
+     ],
+     "fixed": [
+      "wk_abcd1234"
+     ],
+     "fix": "Give a plain string, not a list",
+     "accepts": [
+      "a string"
+     ],
+     "accepts_total": null,
+     "description": "Write key for authentication if not using Basic or OAuth headers."
+    }
+   ]
+  },
+  {
+   "slug": "sms_alert",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "SMS_ALERT_POST_SENT_SMS_REPORT",
+     "name": "Post sent sms report",
+     "param": "mobile",
+     "rule": "example_fails_pattern",
+     "rule_label": "Example string does not match the parameter's pattern",
+     "version": "20261101_00",
+     "examples": [
+      "919123456789,919987654321"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Make the example match ^\\d{10}(,\\d{10})*$",
+     "accepts": [
+      "pattern ^\\d{10}(,\\d{10})*$"
+     ],
+     "accepts_total": null,
+     "description": "Comma-separated mobile numbers to filter the report"
+    }
+   ]
+  },
+  {
+   "slug": "twelve_data",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "TWELVE_DATA_GET_DPO",
+     "name": "Get dpo",
+     "param": "dp",
+     "rule": "example_out_of_range",
+     "rule_label": "Example is outside the minimum/maximum or length limits",
+     "version": "20261101_00",
+     "examples": [
+      "-1"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Example is outside the minimum/maximum or length limits",
+     "accepts": null,
+     "accepts_total": null,
+     "description": "Specifies the number of decimal places for floating values (0 to 11 inclusive)."
+    }
+   ]
+  },
+  {
+   "slug": "winston_ai",
+   "tools": 1,
+   "findings": 1,
+   "live": 0,
+   "items": [
+    {
+     "tool": "WINSTON_AI_PLAGIARISM_DETECTION",
+     "name": "Plagiarism detection",
+     "param": "text",
+     "rule": "example_out_of_range",
+     "rule_label": "Example is outside the minimum/maximum or length limits",
+     "version": "20261030_00",
+     "examples": [
+      "This is the text to check for plagiarism..."
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Example is outside the minimum/maximum or length limits",
+     "accepts": null,
+     "accepts_total": null,
+     "description": "The text to analyze for plagiarism. Must be at least 100 characters and no more than 120,000 characters."
+    }
+   ]
+  },
+  {
+   "slug": "zendesk",
+   "tools": 1,
+   "findings": 1,
+   "live": 1,
+   "items": [
+    {
+     "tool": "ZENDESK_CREATE_TICKET_FIELD",
+     "name": "Create ticket field",
+     "param": "type",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261120_00",
+     "examples": [
+      "dropdown"
+     ],
+     "fixed": [
+      "tagger"
+     ],
+     "fix": "Use \"tagger\" (Zendesk's API name for a drop-down field)",
+     "accepts": [
+      "text",
+      "textarea",
+      "checkbox",
+      "date",
+      "integer",
+      "decimal",
+      "regexp",
+      "partialcreditcard",
+      "multiselect",
+      "tagger",
+      "lookup"
+     ],
+     "accepts_total": 11,
+     "accepts_truncated": false,
+     "description": "The ticket field type. Must be one of: text, textarea, checkbox, date, integer, decimal, regexp, partialcreditcard, multiselect, tagger, or lookup",
+     "live": {
+      "version": "20261120_00",
+      "still_broken": true
+     }
+    }
+   ]
+  },
+  {
+   "slug": "zoom",
+   "tools": 1,
+   "findings": 1,
+   "live": 1,
+   "items": [
+    {
+     "tool": "ZOOM_ADD_WHITEBOARD_COLLABORATOR",
+     "name": "Add whiteboard collaborator",
+     "param": "collaborators[].role",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261125_00",
+     "examples": [
+      "2"
+     ],
+     "fixed": [
+      "editor"
+     ],
+     "fix": "Use \"editor\" (the description's 2=Editor)",
+     "accepts": [
+      "owner",
+      "co_owner",
+      "editor",
+      "commenter",
+      "viewer"
+     ],
+     "accepts_total": 5,
+     "accepts_truncated": false,
+     "description": "The role to assign to the collaborator: 0=Owner, 1=Co-owner, 2=Editor (default), 3=Commenter, 4=Viewer.",
+     "live": {
+      "version": "20261125_00",
+      "still_broken": true
+     }
+    }
+   ]
+  }
+ ]
+}

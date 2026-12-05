@@ -1,0 +1,8 @@
+raw/
+test_old/
+shots/
+*.env
+.env*
+__pycache__/
+fetch_log.txt
+findings.json
