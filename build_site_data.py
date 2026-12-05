@@ -152,10 +152,18 @@ def tier_of(item):
     return "blocks"
 
 
+# Live runs through Composio Connect on 5 Dec 2026 (personal Microsoft account).
+_PLACES_RUN = {
+    "quote": "Request Composio sent for placeType \"room\": GET https://graph.microsoft.com/v1.0/places/microsoft.graph.room?$top=25 (log_bFWrusAxzjXe)",
+    "text": "Live run, 5 Dec 2026: Composio's executor mapped \"room\" to microsoft.graph.room before calling Microsoft Graph, so a direct call works (Graph then answered 400 only because Places is not available on personal accounts). The enum is stricter than the executor: clients that validate arguments against the schema still reject \"room\".",
+}
+RUNTIME = {
+    ("OUTLOOK_LIST_PLACES", "placeType"): _PLACES_RUN,
+    ("MICROSOFT_365_LIST_PLACES", "placeType"): {**_PLACES_RUN, "text": "Same definition as Outlook; the Outlook run on 5 Dec 2026 showed Composio maps \"room\" to microsoft.graph.room before calling Graph. Not run separately for Microsoft 365."},
+}
+
 # Hand-checked findings shown first, with the plain reason an agent fails.
 FEATURED = {
-    ("OUTLOOK_LIST_PLACES", "placeType"): "The description says 'choose from: room, workspace, room_list...' and the examples say 'room', but the enum only accepts microsoft.graph.room. An agent that follows either sends a value the schema rejects.",
-    ("MICROSOFT_365_LIST_PLACES", "placeType"): "Same definition as Outlook: description and examples say 'room', the enum wants microsoft.graph.room.",
     ("ZOOM_ADD_WHITEBOARD_COLLABORATOR", "collaborators[].role"): "The description says '0=Owner, 1=Co-owner, 2=Editor' and the example is 2, but the enum only accepts words like 'editor'.",
     ("PAYPAL_LIST_WEB_PROFILES", "page_size"): "The example is 25 but the maximum is 20.",
     ("ZENDESK_CREATE_TICKET_FIELD", "type"): "The example 'dropdown' is in neither the enum nor the description's own list (Zendesk calls it 'tagger').",
@@ -234,6 +242,9 @@ def main(argv):
         # '0' where the enum holds 0: a type slip most clients coerce, not a wrong value.
         item["type_only"] = rule == "example_not_in_enum" and bool(allowed_str) and all(
             not isinstance(v, (int, float)) and str(v) in allowed_str for v in values)
+        if (tool, param) in RUNTIME:
+            item["caveat"] = RUNTIME[(tool, param)]
+            item["fix"] = "Composio already maps the short names, so make the schema say so: add room, workspace, room_list... to the enum (or drop the enum) so strict clients accept what the executor accepts"
         item["tier"] = tier_of(item)
         if (tool, param) in FEATURED:
             item["why"] = FEATURED[(tool, param)]

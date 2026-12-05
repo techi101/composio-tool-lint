@@ -34,7 +34,7 @@
     $("#headline").textContent = fmt(tr.blocks.tools) + " Composio tools tell agents to send a value their own schema rejects";
     $("#lede2").textContent = "Another " + fmt(tr.misleads.tools) + " tools have badly written examples (Python text instead of JSON, wrong types) and " +
       fmt(tr.legacy.tools) + " are legacy tools that were never regenerated. They are listed below but not counted in the headline. " +
-      "Nothing was run: this compares each schema with itself.";
+      "The check compares each schema with itself. One finding was also run live on 5 Dec: Composio's executor accepted Outlook's \"room\" by mapping it to microsoft.graph.room, so Outlook is listed as misleading, not blocking.";
     const firstList = $("#first");
     d.featured.forEach((f, i) => firstList.append(h("li", {},
       h("span", { class: "fn" }, String(i + 1)),
@@ -63,7 +63,7 @@
       if (push) try { history.replaceState(null, "", "#" + k.slug); } catch (e) {}
     }
     const fromHash = location.hash.slice(1);
-    select(items.some((x) => x.slug === fromHash) ? fromHash : (items.find((x) => x.slug === "outlook") || items.find((x) => x.slug === "gmail") || items[0]).slug, false);
+    select(items.some((x) => x.slug === fromHash) ? fromHash : (items.find((x) => d.featured.length && x.slug === d.featured[0].toolkit) || items[0]).slug, false);
 
     renderChecked(d);
     $("#foot").append(

@@ -16,12 +16,12 @@
  },
  "tiers": {
   "blocks": {
-   "tools": 42,
-   "findings": 45
+   "tools": 40,
+   "findings": 41
   },
   "misleads": {
-   "tools": 60,
-   "findings": 110
+   "tools": 62,
+   "findings": 114
   },
   "legacy": {
    "tools": 28,
@@ -29,22 +29,6 @@
   }
  },
  "featured": [
-  {
-   "toolkit": "microsoft_365",
-   "tool": "MICROSOFT_365_LIST_PLACES",
-   "name": "List places",
-   "param": "placeType",
-   "why": "Same definition as Outlook: description and examples say 'room', the enum wants microsoft.graph.room.",
-   "live": true
-  },
-  {
-   "toolkit": "outlook",
-   "tool": "OUTLOOK_LIST_PLACES",
-   "name": "List places",
-   "param": "placeType",
-   "why": "The description says 'choose from: room, workspace, room_list...' and the examples say 'room', but the enum only accepts microsoft.graph.room. An agent that follows either sends a value the schema rejects.",
-   "live": true
-  },
   {
    "toolkit": "paypal",
    "tool": "PAYPAL_LIST_WEB_PROFILES",
@@ -161,170 +145,6 @@
   }
  ],
  "toolkits": [
-  {
-   "slug": "microsoft_365",
-   "tools": 1,
-   "findings": 2,
-   "blocks_tools": 1,
-   "featured": 2,
-   "live": 2,
-   "items": [
-    {
-     "tool": "MICROSOFT_365_LIST_PLACES",
-     "name": "List places",
-     "param": "placeType",
-     "rule": "example_not_in_enum",
-     "rule_label": "Example value is not one of the allowed values",
-     "version": "20261204_00",
-     "examples": [
-      "room",
-      "building",
-      "workspace"
-     ],
-     "fixed": [
-      "microsoft.graph.room",
-      "microsoft.graph.building",
-      "microsoft.graph.workspace"
-     ],
-     "fix": "Use the allowed value shown next to each example",
-     "accepts": [
-      "microsoft.graph.room",
-      "microsoft.graph.workspace",
-      "microsoft.graph.roomlist",
-      "microsoft.graph.building",
-      "microsoft.graph.floor",
-      "microsoft.graph.section",
-      "microsoft.graph.desk"
-     ],
-     "accepts_total": 7,
-     "accepts_truncated": false,
-     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
-     "live": {
-      "version": "20261204_00",
-      "still_broken": true
-     },
-     "type_only": false,
-     "tier": "blocks",
-     "why": "Same definition as Outlook: description and examples say 'room', the enum wants microsoft.graph.room."
-    },
-    {
-     "tool": "MICROSOFT_365_LIST_PLACES",
-     "name": "List places",
-     "param": "placeType",
-     "rule": "description_vs_enum",
-     "rule_label": "The description lists values the allowed list rejects",
-     "version": "20261204_00",
-     "examples": [
-      "room, workspace, room_list, building, floor, section, desk"
-     ],
-     "fixed": [
-      null
-     ],
-     "fix": "Make the description list the enum values, or widen the enum",
-     "accepts": [
-      "microsoft.graph.room",
-      "microsoft.graph.workspace",
-      "microsoft.graph.roomlist",
-      "microsoft.graph.building",
-      "microsoft.graph.floor",
-      "microsoft.graph.section",
-      "microsoft.graph.desk"
-     ],
-     "accepts_total": 7,
-     "accepts_truncated": false,
-     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
-     "live": {
-      "version": "20261204_00",
-      "still_broken": true
-     },
-     "type_only": false,
-     "tier": "blocks",
-     "why": "Same definition as Outlook: description and examples say 'room', the enum wants microsoft.graph.room."
-    }
-   ]
-  },
-  {
-   "slug": "outlook",
-   "tools": 1,
-   "findings": 2,
-   "blocks_tools": 1,
-   "featured": 2,
-   "live": 2,
-   "items": [
-    {
-     "tool": "OUTLOOK_LIST_PLACES",
-     "name": "List places",
-     "param": "placeType",
-     "rule": "example_not_in_enum",
-     "rule_label": "Example value is not one of the allowed values",
-     "version": "20261204_00",
-     "examples": [
-      "room",
-      "building",
-      "workspace"
-     ],
-     "fixed": [
-      "microsoft.graph.room",
-      "microsoft.graph.building",
-      "microsoft.graph.workspace"
-     ],
-     "fix": "Use the allowed value shown next to each example",
-     "accepts": [
-      "microsoft.graph.room",
-      "microsoft.graph.workspace",
-      "microsoft.graph.roomlist",
-      "microsoft.graph.building",
-      "microsoft.graph.floor",
-      "microsoft.graph.section",
-      "microsoft.graph.desk"
-     ],
-     "accepts_total": 7,
-     "accepts_truncated": false,
-     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
-     "live": {
-      "version": "20261204_00",
-      "still_broken": true
-     },
-     "type_only": false,
-     "tier": "blocks",
-     "why": "The description says 'choose from: room, workspace, room_list...' and the examples say 'room', but the enum only accepts microsoft.graph.room. An agent that follows either sends a value the schema rejects."
-    },
-    {
-     "tool": "OUTLOOK_LIST_PLACES",
-     "name": "List places",
-     "param": "placeType",
-     "rule": "description_vs_enum",
-     "rule_label": "The description lists values the allowed list rejects",
-     "version": "20261204_00",
-     "examples": [
-      "room, workspace, room_list, building, floor, section, desk"
-     ],
-     "fixed": [
-      null
-     ],
-     "fix": "Make the description list the enum values, or widen the enum",
-     "accepts": [
-      "microsoft.graph.room",
-      "microsoft.graph.workspace",
-      "microsoft.graph.roomlist",
-      "microsoft.graph.building",
-      "microsoft.graph.floor",
-      "microsoft.graph.section",
-      "microsoft.graph.desk"
-     ],
-     "accepts_total": 7,
-     "accepts_truncated": false,
-     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
-     "live": {
-      "version": "20261204_00",
-      "still_broken": true
-     },
-     "type_only": false,
-     "tier": "blocks",
-     "why": "The description says 'choose from: room, workspace, room_list...' and the examples say 'room', but the enum only accepts microsoft.graph.room. An agent that follows either sends a value the schema rejects."
-    }
-   ]
-  },
   {
    "slug": "paypal",
    "tools": 2,
@@ -6233,6 +6053,94 @@
    ]
   },
   {
+   "slug": "microsoft_365",
+   "tools": 1,
+   "findings": 2,
+   "blocks_tools": 0,
+   "featured": 0,
+   "live": 2,
+   "items": [
+    {
+     "tool": "MICROSOFT_365_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261204_00",
+     "examples": [
+      "room",
+      "building",
+      "workspace"
+     ],
+     "fixed": [
+      "microsoft.graph.room",
+      "microsoft.graph.building",
+      "microsoft.graph.workspace"
+     ],
+     "fix": "Composio already maps the short names, so make the schema say so: add room, workspace, room_list... to the enum (or drop the enum) so strict clients accept what the executor accepts",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     },
+     "type_only": false,
+     "caveat": {
+      "quote": "Request Composio sent for placeType \"room\": GET https://graph.microsoft.com/v1.0/places/microsoft.graph.room?$top=25 (log_bFWrusAxzjXe)",
+      "text": "Same definition as Outlook; the Outlook run on 5 Dec 2026 showed Composio maps \"room\" to microsoft.graph.room before calling Graph. Not run separately for Microsoft 365."
+     },
+     "tier": "misleads"
+    },
+    {
+     "tool": "MICROSOFT_365_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "description_vs_enum",
+     "rule_label": "The description lists values the allowed list rejects",
+     "version": "20261204_00",
+     "examples": [
+      "room, workspace, room_list, building, floor, section, desk"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Composio already maps the short names, so make the schema say so: add room, workspace, room_list... to the enum (or drop the enum) so strict clients accept what the executor accepts",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     },
+     "type_only": false,
+     "caveat": {
+      "quote": "Request Composio sent for placeType \"room\": GET https://graph.microsoft.com/v1.0/places/microsoft.graph.room?$top=25 (log_bFWrusAxzjXe)",
+      "text": "Same definition as Outlook; the Outlook run on 5 Dec 2026 showed Composio maps \"room\" to microsoft.graph.room before calling Graph. Not run separately for Microsoft 365."
+     },
+     "tier": "misleads"
+    }
+   ]
+  },
+  {
    "slug": "neuronwriter",
    "tools": 1,
    "findings": 1,
@@ -6260,6 +6168,94 @@
      "accepts_total": null,
      "description": "Additional headers to merge into the request (for testing).",
      "type_only": false,
+     "tier": "misleads"
+    }
+   ]
+  },
+  {
+   "slug": "outlook",
+   "tools": 1,
+   "findings": 2,
+   "blocks_tools": 0,
+   "featured": 0,
+   "live": 2,
+   "items": [
+    {
+     "tool": "OUTLOOK_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "example_not_in_enum",
+     "rule_label": "Example value is not one of the allowed values",
+     "version": "20261204_00",
+     "examples": [
+      "room",
+      "building",
+      "workspace"
+     ],
+     "fixed": [
+      "microsoft.graph.room",
+      "microsoft.graph.building",
+      "microsoft.graph.workspace"
+     ],
+     "fix": "Composio already maps the short names, so make the schema say so: add room, workspace, room_list... to the enum (or drop the enum) so strict clients accept what the executor accepts",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     },
+     "type_only": false,
+     "caveat": {
+      "quote": "Request Composio sent for placeType \"room\": GET https://graph.microsoft.com/v1.0/places/microsoft.graph.room?$top=25 (log_bFWrusAxzjXe)",
+      "text": "Live run, 5 Dec 2026: Composio's executor mapped \"room\" to microsoft.graph.room before calling Microsoft Graph, so a direct call works (Graph then answered 400 only because Places is not available on personal accounts). The enum is stricter than the executor: clients that validate arguments against the schema still reject \"room\"."
+     },
+     "tier": "misleads"
+    },
+    {
+     "tool": "OUTLOOK_LIST_PLACES",
+     "name": "List places",
+     "param": "placeType",
+     "rule": "description_vs_enum",
+     "rule_label": "The description lists values the allowed list rejects",
+     "version": "20261204_00",
+     "examples": [
+      "room, workspace, room_list, building, floor, section, desk"
+     ],
+     "fixed": [
+      null
+     ],
+     "fix": "Composio already maps the short names, so make the schema say so: add room, workspace, room_list... to the enum (or drop the enum) so strict clients accept what the executor accepts",
+     "accepts": [
+      "microsoft.graph.room",
+      "microsoft.graph.workspace",
+      "microsoft.graph.roomlist",
+      "microsoft.graph.building",
+      "microsoft.graph.floor",
+      "microsoft.graph.section",
+      "microsoft.graph.desk"
+     ],
+     "accepts_total": 7,
+     "accepts_truncated": false,
+     "description": "The type of place to retrieve. Choose from: room, workspace, room_list, building, floor, section, or desk.",
+     "live": {
+      "version": "20261204_00",
+      "still_broken": true
+     },
+     "type_only": false,
+     "caveat": {
+      "quote": "Request Composio sent for placeType \"room\": GET https://graph.microsoft.com/v1.0/places/microsoft.graph.room?$top=25 (log_bFWrusAxzjXe)",
+      "text": "Live run, 5 Dec 2026: Composio's executor mapped \"room\" to microsoft.graph.room before calling Microsoft Graph, so a direct call works (Graph then answered 400 only because Places is not available on personal accounts). The enum is stricter than the executor: clients that validate arguments against the schema still reject \"room\"."
+     },
      "tier": "misleads"
     }
    ]

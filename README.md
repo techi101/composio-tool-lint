@@ -6,8 +6,9 @@
 
 All 120,659 tools in Composio's public catalogue, fetched from the tools API on 5 Dec 2026:
 
-- **42 tools tell agents to send a value their own schema rejects**: the example or the description gives a value outside the parameter's enum, pattern or limits. Fix first (checked by hand): Outlook and Microsoft 365 `placeType` (`room` vs `microsoft.graph.room`), Zoom whiteboard `role` (`2` vs `editor`), PayPal `page_size` (25, max 20), Zendesk `dropdown`, Confluence `propertyId`, Bitbucket UUID in braces.
-- **60 more tools have misleading examples** that a model usually works around: object examples written as Python text instead of JSON (Stripe `created` filters such as `{'gte': 1609459200}`), wrong types, `'0'` where the enum holds `0`, and Gmail colour names the description says the server maps.
+- **40 tools tell agents to send a value their own schema rejects**: the example or the description gives a value outside the parameter's enum, pattern or limits. Fix first (checked by hand): Zoom whiteboard `role` (`2` vs `editor`), PayPal `page_size` (25, max 20), Zendesk `dropdown`, Confluence `propertyId`, Bitbucket UUID in braces.
+- **Live run, 5 Dec 2026 (Composio Connect, personal Microsoft account):** Outlook List Places with its own example `room` was accepted; Composio mapped it to `microsoft.graph.room` before calling Graph (`live/run_room.json`). So the enum is stricter than the executor, and Outlook is listed as misleading, not blocking. Graph then returned 400 because Places is not available on personal accounts.
+- **62 more tools have misleading examples** that a model usually works around: object examples written as Python text instead of JSON (Stripe `created` filters such as `{'gte': 1609459200}`), wrong types, `'0'` where the enum holds `0`, and Gmail colour names the description says the server maps.
 - **28 legacy tools** (version `00000000_00`, never regenerated; mostly Lark) carry examples scraped from old vendor docs. Listed, not counted.
 - Google Keep `note_id`: the example is fine; the pattern `^[^/]+$` rejects the `notes/{id}` form the description accepts, so the pattern is what needs fixing.
 - 10 findings were fetched again from the live API on 5 Dec 2026: all 10 still broken.
